@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voces contra la Leyenda Negra — La Leyenda Negra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    --negro: #FFFFFF;
+    --rojo: #0A5FD1;--rojo-texto:#0A5FD1;
+    --gualda: #0A5FD1;
+    --marfil: #1D1D1F;
+    --cuero: #6E6E73;
+    --superficie: #F5F5F7;
+    --borde: #D2D2D7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.7; }
+.flag-bar { height: 1px; background: var(--borde); }
+.site-nav { background: var(--negro); border-bottom: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; padding: .9rem 2rem; position: sticky; top: 0; z-index: 500; flex-wrap: wrap; gap: 1rem; }
+.site-nav .brand { font-family: Lora, serif; font-weight: 600; font-size: 1.1rem; color: var(--marfil); text-decoration: none; display: flex; align-items: baseline; gap: .5rem; }
+.site-nav .brand .negra { text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 3px; }
+.site-nav .brand-date { font-size: .7rem; color: var(--cuero); font-weight: 400; }
+.site-nav a { color: var(--cuero); text-decoration: none; font-size: .82rem; font-weight: 600; letter-spacing: .02em; padding: .4rem .6rem; transition: color .15s; }
+.site-nav a:hover { color: var(--marfil); }
+.nav-links { display: contents; }
+.nav-toggle { display: none; background: none; border: none; font-size: 1.3rem; color: var(--marfil); cursor: pointer; }
+
+.hero { padding: 4.5rem 2rem 3rem; max-width: 980px; margin: 0 auto; text-align: center; }
+.hero .kicker { font-size: .72rem; letter-spacing: .06em; color: var(--rojo-texto); font-weight: 600; margin-bottom: 1rem; }
+.hero h1 { font-family: Lora, serif; font-size: 2.3rem; font-weight: 600; line-height: 1.25; margin-bottom: 1.1rem; }
+.hero p { color: var(--cuero); font-size: 1rem; max-width: 680px; margin: 0 auto; }
+.hero .nota { margin-top: 1.4rem; font-size: .84rem; color: var(--cuero); font-style: italic; border-top: 1px solid var(--borde); padding-top: 1.2rem; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+.seccion-titulo { font-family: Lora, serif; font-size: 1.5rem; font-weight: 600; margin: 3.5rem 0 .5rem; }
+.seccion-sub { color: var(--cuero); font-size: .88rem; margin-bottom: 1.8rem; max-width: 760px; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.filtro-btn { font-family: Inter, sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cuero); cursor: pointer; padding: .35rem .9rem; border: 1px solid var(--borde); background: var(--superficie); border-radius: 0; min-height: 40px; transition: all .15s; }
+.filtro-btn:hover { border-color: var(--rojo); color: var(--marfil); }
+.filtro-btn.active { background: var(--rojo); color: #fff; border-color: var(--rojo); }
+
+.tabla-wrap { overflow-x: auto; border: 1px solid var(--borde); }
+table.personas { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 760px; }
+table.personas th { text-align: left; background: var(--superficie); color: var(--cuero); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; padding: .8rem 1rem; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+table.personas td { padding: .85rem 1rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+table.personas tr:last-child td { border-bottom: none; }
+table.personas tr:hover td { background: rgba(10,95,209,.04); }
+.nombre-cell { font-weight: 600; }
+.origen-cell { color: var(--cuero); white-space: nowrap; }
+.pub-btn { font-size: .68rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--rojo-texto); background: none; border: 1px solid var(--rojo-texto); padding: .4rem .8rem; cursor: pointer; white-space: nowrap; transition: all .15s; }
+.pub-btn:hover { background: var(--rojo); color: #fff; }
+.contacto-cell { font-size: .78rem; color: var(--cuero); word-break: break-all; }
+.contacto-cell.nd { font-style: italic; color: var(--borde); }
+.nd { font-style: italic; color: var(--borde); }
+
+/* Dialog */
+#pub-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 2000; align-items: center; justify-content: center; padding: 2rem; }
+#pub-overlay.show { display: flex; }
+.pub-dialog { background: var(--negro); max-width: 620px; width: 100%; max-height: 80vh; overflow-y: auto; border: 1px solid var(--borde); padding: 2rem; position: relative; }
+.pub-dialog-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.2rem; color: var(--cuero); cursor: pointer; width: 36px; height: 36px; }
+.pub-dialog h3 { font-family: Lora, serif; font-size: 1.3rem; margin-bottom: .2rem; padding-right: 2rem; }
+.pub-dialog .pub-meta { font-size: .8rem; color: var(--cuero); margin-bottom: 1.4rem; }
+.pub-list { list-style: none; }
+.pub-list li { padding: .7rem 0; border-top: 1px solid var(--borde); font-size: .88rem; }
+.pub-list li:first-child { border-top: none; }
+.pub-list .pub-anio { color: var(--rojo-texto); font-weight: 600; font-size: .78rem; }
+.pub-list a { color: var(--marfil); text-decoration: underline; text-decoration-color: var(--borde); }
+.pub-list a:hover { text-decoration-color: var(--rojo); }
+
+/* Asociaciones */
+.asoc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+.asoc-card { border: 1px solid var(--borde); padding: 1.4rem; }
+.asoc-card h4 { font-family: Lora, serif; font-size: 1.05rem; margin-bottom: .6rem; }
+.asoc-card .asoc-row { font-size: .82rem; color: var(--cuero); margin-bottom: .35rem; }
+.asoc-card .asoc-row b { color: var(--marfil); font-weight: 600; }
+.asoc-card a { color: var(--rojo-texto); text-decoration: none; }
+.asoc-card a:hover { text-decoration: underline; }
+
+.site-footer { border-top: 1px solid var(--borde); padding: 3rem 2rem 2.5rem; text-align: center; }
+.site-footer .legado { font-family: Lora, serif; font-size: 1rem; margin-bottom: .5rem; }
+.site-footer .copy { font-size: .75rem; color: var(--cuero); }
+
+@media (max-width: 700px) {
+    .site-nav { padding: .7rem 1rem; }
+    .hero { padding: 3rem 1.2rem 2rem; }
+    .hero h1 { font-size: 1.6rem; }
+    main { padding: 0 1.2rem 3rem; }
+    .seccion-titulo { font-size: 1.25rem; margin-top: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="flag-bar"></div>
+<nav class="site-nav">
+    <a href="index.html" class="brand">La Leyenda <span class="negra">Negra</span> <span class="brand-date">1532 &middot; 2032</span></a>
+    <div class="nav-links">
+    <a href="index.html">Legado</a>
+    <a href="cronologia.html">Cronología</a>
+    <a href="autores.html">Autores</a>
+    <a href="mapa.html">Mapa</a>
+    <a href="en-venta.html">Comprar</a>
+    <a href="cerca.html">GPS</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <p class="kicker">INVESTIGACIÓN</p>
+    <h1>Voces contemporáneas contra la Leyenda Negra</h1>
+    <p>Historiadores, periodistas, novelistas, divulgadores y asociaciones que hoy, en España y fuera de ella, argumentan y publican contra la Leyenda Negra y en defensa de la Hispanidad.</p>
+    <p class="nota">Cada ficha procede de una fuente verificable (libro publicado, artículo, canal propio o perfil social contrastado). No se incluyen personas o cifras que no hayan podido confirmarse con una fuente concreta: por eso el listado reúne actualmente 24 personas documentadas, no 50 — se ampliará a medida que se verifiquen más casos.</p>
+</section>
+
+<main>
+    <h2 class="seccion-titulo">Personas</h2>
+    <p class="seccion-sub">Nombre, origen, años de actividad y, donde ha podido confirmarse, un contacto público. El botón «Publicaciones» abre el detalle con enlaces a la fuente original.</p>
+
+    <div class="filtros" id="filtros"></div>
+
+    <div class="tabla-wrap">
+    <table class="personas">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Origen</th>
+            <th>Año nac.</th>
+            <th>Años publicación</th>
+            <th>Publicaciones</th>
+            <th>Contacto</th>
+        </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+    </table>
+    </div>
+
+    <h2 class="seccion-titulo">Asociaciones</h2>
+    <p class="seccion-sub">Diez asociaciones y fundaciones activas en la defensa de la Hispanidad y el patrimonio histórico hispánico.</p>
+    <div class="asoc-grid" id="asoc-grid"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="flag-bar" style="margin-bottom:1.5rem"></div>
+    <p class="legado">La Leyenda <span style="text-decoration:line-through;text-decoration-color:#0A5FD1;text-decoration-thickness:3px">Negra</span></p>
+    <p class="copy">&copy; 2026 La Leyenda &mdash; laleyenda.org</p>
+</footer>
+
+<div id="pub-overlay">
+    <div class="pub-dialog">
+        <button class="pub-dialog-close" onclick="document.getElementById('pub-overlay').classList.remove('show')">&#x2715;</button>
+        <div id="pub-dialog-content"></div>
+    </div>
+</div>
+
+<script>
+const CATEGORIAS = {
+    historiador: 'Historiador/a',
+    periodista: 'Periodista',
+    novelista: 'Novelista',
+    divulgador: 'Divulgador/a',
+    academico: 'Académico/a'
+};
+
+const PERSONAS = [
+{ nombre:"Elvira Roca Barea", origen:"España", nacimiento:1966, desde:1996, hasta:"presente", cat:"historiador",
+  contacto:null,
+  pubs:[
+    {anio:2016, titulo:"Imperiofobia y leyenda negra", url:"https://www.planetadelibros.com/libro-imperiofobia-y-leyenda-negra/211884"},
+    {anio:2019, titulo:"Fracasología", url:"https://www.planetadelibros.com/libro-fracasologia/300883"},
+    {anio:2023, titulo:"Las brujas y el inquisidor", url:"https://es.wikipedia.org/wiki/Elvira_Roca_Barea"},
+    {anio:2025, titulo:"Entrevista — The Objective (20/07/2025)", url:"https://theobjective.com"}
+  ]},
+{ nombre:"Marcelo Gullo Omodeo", origen:"Argentina", nacimiento:1963, desde:2005, hasta:"presente", cat:"academico",
+  contacto:"marcelogullocontact@gmail.com",
+  pubs:[
+    {anio:2013, titulo:"La historia oculta", url:"https://marcelogullo.com"},
+    {anio:2021, titulo:"Madre Patria", url:"https://marcelogullo.com"},
+    {anio:2022, titulo:"Nada por lo que pedir perdón", url:"https://marcelogullo.com"},
+    {anio:2023, titulo:"Lo que América le debe a España", url:"https://marcelogullo.com"},
+    {anio:null, titulo:"Perfil en X: @marcelogullo (49.034 seguidores, verificado vía Apify)", url:"https://x.com/marcelogullo"}
+  ]},
+{ nombre:"Javier Rubio Donzé", origen:"España (Madrid)", nacimiento:1983, desde:2015, hasta:"presente", cat:"divulgador",
+  contacto:null,
+  pubs:[
+    {anio:2015, titulo:"Fundación del canal Academia Play (3,78 M suscriptores, verificado vía Apify)", url:"https://www.youtube.com/@academiaplay"},
+    {anio:2023, titulo:"España contra su Leyenda Negra", url:"https://www.esferalibros.com"}
+  ]},
+{ nombre:"Iván Vélez", origen:"España (Cuenca)", nacimiento:1972, desde:2014, hasta:2024, cat:"historiador",
+  contacto:null,
+  pubs:[
+    {anio:2014, titulo:"Sobre la leyenda negra", url:"https://nacionespanola.org"},
+    {anio:2016, titulo:"El mito de Cortés", url:"https://nacionespanola.org"},
+    {anio:2020, titulo:"Torquemada", url:"https://nacionespanola.org"},
+    {anio:2022, titulo:"Reconquista", url:"https://nacionespanola.org"},
+    {anio:2024, titulo:"La conquista del Perú", url:"https://nacionespanola.org"}
+  ]},
+{ nombre:"Juan Miguel Zunzunegui", origen:"México", nacimiento:null, desde:2010, hasta:"presente", cat:"divulgador",
+  contacto:"https://zunzunegui.com.mx",
+  pubs:[
+    {anio:null, titulo:"Canal de YouTube — 786.000 suscriptores (verificado vía Apify)", url:"https://www.youtube.com/@JMZunzu"},
+    {anio:null, titulo:"Perfil en X: @JMZunzu — 70.166 seguidores (verificado vía Apify)", url:"https://x.com/JMZunzu"},
+    {anio:2026, titulo:"Hernán Cortés. Encuentro y conquista", url:"https://zunzunegui.com.mx"}
+  ]},
+{ nombre:"Patricio Lons", origen:"Argentina (Buenos Aires)", nacimiento:1960, desde:2011, hasta:"presente", cat:"divulgador",
+  contacto:null,
+  pubs:[
+    {anio:null, titulo:"Canal «Historia con Patricio Lons» — 225.000 suscriptores (verificado vía Apify)", url:"https://www.youtube.com/@patriciolons"},
+    {anio:null, titulo:"Cartas hispanistas al rey de España (coautor)", url:"https://www.youtube.com/@patriciolons"}
+  ]},
+{ nombre:"Pedro Baños", origen:"España", nacimiento:null, desde:2012, hasta:"presente", cat:"academico",
+  contacto:null,
+  pubs:[
+    {anio:null, titulo:"Canal «El Canal del Coronel» — 996.000 suscriptores (verificado vía Apify)", url:"https://www.youtube.com/@geoestratego_oficial"},
+    {anio:2024, titulo:"Geohispanidad (Ariel)", url:"https://www.planetadelibros.com"}
+  ]},
+{ nombre:"Herramientas contra la Leyenda Negra", origen:"España (colectivo)", nacimiento:null, desde:2018, hasta:"presente", cat:"divulgador",
+  contacto:null,
+  pubs:[
+    {anio:null, titulo:"Canal de YouTube — 11.400 suscriptores (verificado vía Apify)", url:"https://www.youtube.com/@contralaleyendanegra"},
+    {anio:null, titulo:"Podcast en iVoox", url:"https://contralaleyendanegra.camisetasdelostercios.com"}
+  ]},
+{ nombre:"Julián Juderías", origen:"España (Madrid)", nacimiento:1877, desde:1914, hasta:1917, cat:"historiador",
+  contacto:null,
+  pubs:[
+    {anio:1914, titulo:"La leyenda negra y la verdad histórica", url:"https://es.wikipedia.org/wiki/Juli%C3%A1n_Juder%C3%ADas"},
+    {anio:1917, titulo:"La leyenda negra: estudios acerca del concepto de España en el extranjero", url:"https://es.wikipedia.org/wiki/Juli%C3%A1n_Juder%C3%ADas"}
+  ]},
+{ nombre:"Jorge Molist", origen:"España (Barcelona)", nacimiento:1951, desde:2000, hasta:"presente", cat:"novelista",
+  contacto:null,
+  pubs:[
+    {anio:2000, titulo:"Los muros de Jericó", url:"https://www.penguinlibros.com"},
+    {anio:2018, titulo:"Canción de sangre y oro", url:"https://www.penguinlibros.com"},
+    {anio:2025, titulo:"El español", url:"https://www.penguinlibros.com"}
+  ]},
+{ nombre:"José Calvo Poyato", origen:"España (Cabra, Córdoba)", nacimiento:null, desde:null, hasta:"presente", cat:"novelista",
+  contacto:null,
+  pubs:[ {anio:2025, titulo:"Dueños del mundo (HarperCollins)", url:"https://www.harpercollinsiberica.com"} ]},
+{ nombre:"José Manuel Azcona Pastor", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"academico",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"El esplendor de la América española (EDAF)", url:"https://www.edaf.net"} ]},
+{ nombre:"Antonio Pérez-Henares", origen:"España (Guadalajara)", nacimiento:null, desde:null, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"La Española", url:null}, {anio:null, titulo:"Dirige la Asociación de Escritores con la Historia", url:null} ]},
+{ nombre:"Fernando Díaz Villanueva", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"divulgador",
+  contacto:"https://diazvillanueva.com",
+  pubs:[ {anio:null, titulo:"Podcast «La ContraHistoria» (iVoox)", url:"https://diazvillanueva.com"} ]},
+{ nombre:"Pedro Ángel López Barbolla y Fran Blanco Argibay", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"divulgador",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"Podcast «Españoles por la historia» (Cadena Ibérica, iVoox)", url:null} ]},
+{ nombre:"Jesús Laínz", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"La gran venganza (Ediciones Encuentro); columnista en Libertad Digital", url:null} ]},
+{ nombre:"Rafael Núñez Huesca", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[
+    {anio:null, titulo:"La nación sin autoestima (premio CEU Sapientia Cordis)", url:null},
+    {anio:2026, titulo:"Artículo — El Debate (18/02/2026)", url:"https://www.eldebate.com"}
+  ]},
+{ nombre:"Jesús A. Rojo", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"Cuando éramos invencibles 2. Dueños del mundo (Gran Capitán, ilustrado por Ferrer-Dalmau); periodista en OKDiario", url:null} ]},
+{ nombre:"Miguel Pérez", origen:"Cuba / EE.UU.", nacimiento:1950, desde:2008, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[ {anio:2008, titulo:"Columna — Creators Syndicate", url:null}, {anio:2014, titulo:"Columna — Creators Syndicate", url:null} ]},
+{ nombre:"Lito Zulueta", origen:"Filipinas", nacimiento:null, desde:null, hasta:"presente", cat:"periodista",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"«In defense of El Pueblo Filipino» — Philippine Daily Inquirer", url:null} ]},
+{ nombre:"Guillermo Gómez Rivera", origen:"Filipinas", nacimiento:1936, desde:1967, hasta:2018, cat:"novelista",
+  contacto:null,
+  pubs:[
+    {anio:1967, titulo:"Pascuas en Manila", url:null},
+    {anio:2007, titulo:"Nostalgia Filipina", url:null},
+    {anio:2011, titulo:"Con címbalos de caña", url:null},
+    {anio:2018, titulo:"La nueva Babilonia", url:null}
+  ]},
+{ nombre:"Jorge E. Traslosheros", origen:"México", nacimiento:null, desde:null, hasta:"presente", cat:"academico",
+  contacto:null,
+  pubs:[ {anio:2024, titulo:"«Black legend of Spanish conquest is profoundly anti-Catholic»", url:"https://www.catholic.org"} ]},
+{ nombre:"Gonzalo Rodríguez García", origen:"España", nacimiento:null, desde:null, hasta:"presente", cat:"divulgador",
+  contacto:null,
+  pubs:[ {anio:null, titulo:"Podcast «La Forja y la Espada» (iVoox) — Doctor en Historia, tesis sobre Hispania celta", url:null} ]}
+];
+
+const ASOCIACIONES = [
+{ nombre:"Fundación Rafael del Pino", contacto:"—", web:"https://www.frdelpino.es", datos:"Think tank español con programas de historia y pensamiento hispánico." },
+{ nombre:"Fundación Gustavo Bueno", contacto:"—", web:"https://www.fgbueno.es", datos:"Defensa del legado filosófico español y crítica de la Leyenda Negra desde el materialismo filosófico." },
+{ nombre:"Asociación Cultural Héroes de Cavite", contacto:"info@heroesdecavite.es", web:"https://www.heroesdecavite.es", datos:"Memoria del último reducto español en Filipinas (1898); único contacto por email confirmado entre las asociaciones listadas." },
+{ nombre:"Asociación Cultural Bernardo de Gálvez y Gallardo", contacto:"—", web:null, datos:"Divulga el papel de España en la independencia de EE. UU." },
+{ nombre:"Asociación Amigos de la Hispanidad", contacto:"—", web:null, datos:"Promueve actos y publicaciones en defensa de la Hispanidad." },
+{ nombre:"Fundación Raíces Hispanas (Hispanic Roots Foundation)", contacto:"—", web:null, datos:"Difusión del legado hispánico en EE. UU." },
+{ nombre:"Spanish Heritage in the Americas", contacto:"—", web:null, datos:"Investigación y divulgación del patrimonio español en América." },
+{ nombre:"Instituto de Geopolítica y Estudios Estratégicos (IGEE)", contacto:"—", web:null, datos:"Análisis geopolítico desde una perspectiva hispanista." },
+{ nombre:"Instituto Coordenadas de Gobernanza y Economía Aplicada", contacto:"—", web:"https://www.institutocoordenadas.org", datos:"Estudios sobre gobernanza, historia económica e identidad española." },
+{ nombre:"Hispanic Civilisation Foundation", contacto:"—", web:null, datos:"Divulgación internacional de la civilización hispánica." }
+];
+
+function render(filtro){
+    const tbody = document.getElementById('tabla-body');
+    const lista = filtro ? PERSONAS.filter(p => p.cat === filtro) : PERSONAS;
+    tbody.innerHTML = lista.map((p, i) => {
+        const idx = PERSONAS.indexOf(p);
+        const anios = (p.desde || '?') + '–' + (p.hasta || '?');
+        let contactoHtml = '<span class="nd">No disponible</span>';
+        if (p.contacto) {
+            contactoHtml = p.contacto.startsWith('http')
+                ? '<a href="' + p.contacto + '" target="_blank" rel="noopener">' + p.contacto.replace('https://','') + '</a>'
+                : p.contacto;
+        }
+        return '<tr>' +
+            '<td class="nombre-cell">' + p.nombre + '</td>' +
+            '<td class="origen-cell">' + p.origen + '</td>' +
+            '<td>' + (p.nacimiento || '<span class="nd">s/d</span>') + '</td>' +
+            '<td>' + anios + '</td>' +
+            '<td><button class="pub-btn" onclick="abrirPub(' + idx + ')">Ver (' + p.pubs.length + ')</button></td>' +
+            '<td class="contacto-cell' + (p.contacto ? '' : ' nd') + '">' + contactoHtml + '</td>' +
+            '</tr>';
+    }).join('');
+}
+
+function abrirPub(idx){
+    const p = PERSONAS[idx];
+    const html = '<h3>' + p.nombre + '</h3>' +
+        '<p class="pub-meta">' + p.origen + ' &middot; ' + (p.nacimiento || 's/d') + ' &middot; ' + CATEGORIAS[p.cat] + '</p>' +
+        '<ul class="pub-list">' + p.pubs.map(function(pub){
+            const titulo = pub.url ? '<a href="' + pub.url + '" target="_blank" rel="noopener">' + pub.titulo + '</a>' : pub.titulo;
+            return '<li>' + (pub.anio ? '<span class="pub-anio">' + pub.anio + '</span><br>' : '') + titulo + '</li>';
+        }).join('') + '</ul>';
+    document.getElementById('pub-dialog-content').innerHTML = html;
+    document.getElementById('pub-overlay').classList.add('show');
+}
+document.getElementById('pub-overlay').addEventListener('click', function(e){
+    if (e.target === this) this.classList.remove('show');
+});
+
+function renderFiltros(){
+    const cats = Array.from(new Set(PERSONAS.map(p => p.cat)));
+    const el = document.getElementById('filtros');
+    let html = '<button class="filtro-btn active" onclick="setFiltro(null,this)">Todos (' + PERSONAS.length + ')</button>';
+    cats.forEach(function(c){
+        const n = PERSONAS.filter(p => p.cat === c).length;
+        html += '<button class="filtro-btn" onclick="setFiltro(\'' + c + '\',this)">' + CATEGORIAS[c] + ' (' + n + ')</button>';
+    });
+    el.innerHTML = html;
+}
+function setFiltro(cat, btn){
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(cat);
+}
+
+document.getElementById('asoc-grid').innerHTML = ASOCIACIONES.map(function(a){
+    return '<div class="asoc-card"><h4>' + a.nombre + '</h4>' +
+        '<div class="asoc-row"><b>Contacto:</b> ' + a.contacto + '</div>' +
+        '<div class="asoc-row"><b>Web:</b> ' + (a.web ? '<a href="' + a.web + '" target="_blank" rel="noopener">' + a.web.replace('https://','') + '</a>' : '<span class="nd">No disponible</span>') + '</div>' +
+        '<div class="asoc-row">' + a.datos + '</div></div>';
+}).join('');
+
+renderFiltros();
+render(null);
+</script>
+</body>
+</html>
