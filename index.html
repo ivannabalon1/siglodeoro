@@ -663,7 +663,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     display: flex;
     flex-direction: column;
     gap: .4rem;
-    min-height: 180px;
+    min-height: 226px;
 }
 .slider-card:hover {
     border-color: var(--rojo);
@@ -715,19 +715,22 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 .sc-icon {
     font-size: 1.6rem;
     line-height: 1;
+    display: flex;
+    justify-content: center;
 }
 .sc-icon img {
-    width: 46px;
-    height: 46px;
+    width: 92px;
+    height: 92px;
     display: block;
     filter: invert(1) brightness(.35);
     opacity: 1;
 }
-@media (max-width:600px){ .sc-icon img { width: 36px; height: 36px; } }
+@media (max-width:600px){ .sc-icon img { width: 72px; height: 72px; } }
 .sc-num {
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: .75rem;
     color:var(--rojo-texto);
+    text-align: center;
 }
 .sc-title {
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -749,7 +752,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     flex: 1;
 }
 @media (max-width: 480px) {
-    .slider-card { flex: 0 0 160px; min-height: 150px; padding: .8rem .7rem; gap: .3rem; }
+    .slider-card { flex: 0 0 160px; min-height: 186px; padding: .8rem .7rem; gap: .3rem; }
     .sc-icon { font-size: 1.3rem; }
     .sc-title { font-size: .8rem; }
     .sc-summary { font-size:.68rem; }
