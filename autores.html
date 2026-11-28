@@ -294,7 +294,7 @@
 <a href="index.html" class="brand">La Leyenda <span class="negra">Negra</span> <span class="brand-date">1532 · 2032</span></a>
 <button class="nav-toggle" id="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('show');this.textContent=document.getElementById('nav-links').classList.contains('show')?'✕':'☰'" aria-label="Menú">☰</button>
 <div class="nav-links" id="nav-links">
-<a href="index.html">Innovaciones</a>
+<a href="index.html">Legado</a>
 <a href="cronologia.html">Cronología</a>
 <a href="autores.html" class="active">Autores</a>
 <a href="mapa.html">Mapa</a>
@@ -449,7 +449,7 @@ function renderObras(a){
   if((a.obras_detalladas||[]).length){
     const rows = a.obras_detalladas.map(o => {
       const linkLabel = o.tipo_enlace === 'museo' ? 'ver obra' : o.tipo_enlace === 'audio' ? 'escuchar' : o.tipo_enlace === 'virtual_tour' ? 'visitar' : 'digitalizado';
-      const digital = o.enlace_digital ? ` <a href="${o.enlace_digital}" class="obra-link" onclick="openViewer('${o.enlace_digital.replace(/'/g,"\\'")}','${escapeHtml(o.titulo)}');return false;" title="Ver obra">${linkLabel}</a>` : '';
+      const digital = o.enlace_digital ? ` <a href="${o.enlace_digital}" class="obra-link" target="_blank" rel="noopener" title="Ver obra">${linkLabel}</a>` : '';
       return `<tr><td>${escapeHtml(o.titulo)}</td><td>${escapeHtml(o.anio||'')}</td><td>${escapeHtml(o.edicion||'')}</td><td>${escapeHtml(o.ubicacion||'')}${digital}</td></tr>`;
     }).join('');
     html = `<table class="obras-tbl"><thead><tr><th>Título</th><th>Año</th><th>Edición</th><th>Ubicación</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -967,7 +967,7 @@ window.addEventListener('popstate', (e) => {
       ${a.imagen_credito ? `<div class="imgcredit" style="margin-left:0">${a.imagen_credito}</div>` : (!a.imagen ? `<div class="imgcredit" style="margin-left:0">No se conserva un retrato documentado de ${a.nombre}</div>` : '')}
       <div class="tabbar">
         <button class="tabbtn active" data-tab="bio">Biografía</button>
-        <button class="tabbtn" data-tab="innov">Innovación</button>
+        <button class="tabbtn" data-tab="innov">Legado</button>
         <button class="tabbtn" data-tab="obras">Obras</button>
       </div>
       <div class="tabpanel active" data-panel="bio">${renderBio(a)}</div>
