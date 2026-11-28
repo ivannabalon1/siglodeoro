@@ -148,6 +148,9 @@ async function submitFeedback() {
   btn.disabled = true;
   btn.textContent = 'Enviando...';
   try {
+    const fullComment = selectedText
+      ? `Sobre: "${selectedText.substring(0, 500)}"\n\n${comment}`
+      : comment;
     const resp = await fetch(SUPABASE_URL + '/rest/v1/feedback', {
       method: 'POST',
       headers: {
@@ -159,8 +162,7 @@ async function submitFeedback() {
       body: JSON.stringify({
         page: location.pathname,
         context: contextPath,
-        selected_text: selectedText.substring(0, 500),
-        comment: comment,
+        comment: fullComment,
         user_agent: navigator.userAgent.substring(0, 200)
       })
     });
