@@ -311,7 +311,8 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     padding: 40px 28px 28px;
     border-radius: 20px;
     margin-bottom: 2rem;
-    background: radial-gradient(120% 90% at 30% 10%, #2A2A33 0%, #17171C 55%, #0B0B0D 100%);
+    background: var(--superficie);
+    border: 1px solid var(--borde);
 }
 .inn-num {
     position: absolute;
@@ -320,7 +321,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 9rem;
     font-weight: 700;
-    color: rgba(255,255,255,0.05);
+    color: rgba(0,0,0,0.045);
     line-height: 1;
     z-index: 0;
 }
@@ -334,7 +335,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 2rem;
     font-weight: 700;
-    color: #F5F5F7;
+    color: var(--marfil);
     margin: 0;
     line-height: 1.15;
     letter-spacing: -0.01em;
@@ -381,7 +382,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 .inn-chain p {
     font-size: .9rem;
     line-height: 1.75;
-    color: rgba(240,230,208,0.85);
+    color: var(--marfil);
     margin-bottom: .8rem;
 }
 .inn-chain p strong {
@@ -409,7 +410,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 .inn-hoy p {
     font-size: .88rem;
     line-height: 1.7;
-    color: rgba(240,230,208,0.8);
+    color: var(--marfil);
 }
 
 /* En la coleccion */
@@ -417,7 +418,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     margin-top: 1.5rem;
     padding: 1rem 1.2rem;
     border: 1px solid var(--borde);
-    background: rgba(170,21,27,0.04);
+    background: rgba(10,95,209,0.04);
 }
 .back-to-top-link {
     display: inline-block;
@@ -669,7 +670,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     transform: translateY(-2px);
 }
 .slider-card:active {
-    background: rgba(170,21,27,.1);
+    background: rgba(10,95,209,.1);
     border-color: var(--rojo);
     transform: none;
 }
@@ -716,13 +717,13 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     line-height: 1;
 }
 .sc-icon img {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
     display: block;
-    filter: invert(1);
-    opacity: .88;
+    filter: invert(1) brightness(.35);
+    opacity: 1;
 }
-@media (max-width:600px){ .sc-icon img { width: 30px; height: 30px; } }
+@media (max-width:600px){ .sc-icon img { width: 36px; height: 36px; } }
 .sc-num {
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: .75rem;

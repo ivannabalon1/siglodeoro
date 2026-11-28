@@ -10,7 +10,7 @@
 :root{
   --negro:#FFFFFF;--rojo:#0A5FD1;--rojo-texto:#0A5FD1;--gualda:#0A5FD1;--marfil:#1D1D1F;
   --cuero:#6E6E73;--superficie:#F5F5F7;--borde:#D2D2D7;
-  --ultramar:#0A5FD1;--rojo-hover:#084FB0;
+  --ultramar:#146C94;--rojo-hover:#084FB0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
@@ -50,10 +50,10 @@ header h1{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-seri
 #locateBtn{
   background:linear-gradient(135deg,var(--rojo),var(--rojo-hover));color:var(--marfil);border:none;
   font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:1.15rem;padding:1rem 2.4rem;cursor:pointer;
-  box-shadow:0 8px 24px rgba(170,21,27,.35);transition:transform .15s, box-shadow .15s;
+  box-shadow:0 8px 24px rgba(10,95,209,.35);transition:transform .15s, box-shadow .15s;
   letter-spacing:.02em;
 }
-#locateBtn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(170,21,27,.45)}
+#locateBtn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(10,95,209,.45)}
 #locateBtn:disabled{opacity:.5;cursor:wait}
 #status{margin-top:1rem;font-size:.85rem;color:var(--cuero);min-height:1.2em}
 #status.err{color:var(--rojo-texto)}
@@ -99,6 +99,8 @@ header h1{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-seri
 .card-actions a:not(.primary):hover{border-color:var(--gualda);color:var(--gualda)}
 
 .empty-state{text-align:center;color:var(--cuero);padding:3rem 1rem;font-size:.9rem;grid-column:1/-1}
+.ver-mas-btn{grid-column:1/-1;justify-self:center;margin:1rem 0 2rem;background:var(--superficie);border:1px solid var(--borde);color:var(--rojo-texto);font-weight:600;font-size:.85rem;padding:.7rem 1.4rem;cursor:pointer;transition:border-color .15s}
+.ver-mas-btn:hover{border-color:var(--rojo)}
 footer{text-align:center;padding:2rem 1rem;color:var(--cuero);font-size:.75rem;border-top:1px solid var(--borde)}
 footer a{color:var(--gualda);text-decoration:none}
 </style>
@@ -163,6 +165,7 @@ function fmtDist(km){
 }
 
 function fmtTiempo(km){
+  if(km > 60) return 'demasiado lejos para ir andando';
   const minCaminando = (km / 5) * 60; // 5km/h
   if(minCaminando < 60) return Math.round(minCaminando) + ' min andando';
   const h = minCaminando / 60;
@@ -188,7 +191,8 @@ function localizar(){
   navigator.geolocation.getCurrentPosition(
     pos => {
       userPos = {lat: pos.coords.latitude, lon: pos.coords.longitude};
-      btn.textContent = '📍 Ubicación obtenida';
+      btn.disabled = false;
+      btn.textContent = '🔄 Actualizar ubicación';
       status.className = 'ok';
       status.textContent = 'Mostrando todo ordenado de lo más cercano a lo más lejano.';
       document.getElementById('filters').style.display = 'flex';
@@ -210,6 +214,7 @@ function localizar(){
 
 function filtrar(f){
   filtroActual = f;
+  mostrarTodos = false;
   document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('active', b.dataset.f === f));
   render();
 }
@@ -253,6 +258,9 @@ function cardBiblioteca(p, km){
   </div>`;
 }
 
+let mostrarTodos = false;
+const LIMITE_RESULTADOS = 20;
+
 function render(){
   const results = document.getElementById('results');
   if(!userPos){
@@ -271,10 +279,15 @@ function render(){
     return;
   }
 
-  results.innerHTML = lista.map((p, i) => {
+  const visibles = mostrarTodos ? lista : lista.slice(0, LIMITE_RESULTADOS);
+  const restantes = lista.length - visibles.length;
+
+  results.innerHTML = visibles.map((p, i) => {
     const html = p.tipo === 'autor' ? cardAutor(p, p.km) : cardBiblioteca(p, p.km);
     return html.replace('<div class="card', `<div style="animation-delay:${Math.min(i*0.03,0.6)}s" class="card`);
-  }).join('');
+  }).join('') + (restantes > 0
+    ? `<button id="verMasBtn" class="ver-mas-btn" onclick="mostrarTodos=true;render()">Ver ${restantes} más lejos</button>`
+    : '');
 }
 </script>
 <script src="feedback-widget.js"></script>

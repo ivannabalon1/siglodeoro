@@ -9,18 +9,18 @@
 :root{--negro:#FFFFFF;--rojo:#0A5FD1;--rojo-texto:#0A5FD1;--gualda:#0A5FD1;--marfil:#1D1D1F;--cuero:#6E6E73;--superficie:#F5F5F7;--borde:#D2D2D7}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;overflow:hidden;height:100vh;width:100vw}
-#header{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,rgba(10,10,10,.97),rgba(10,10,10,.7));padding:12px 20px;text-align:center;pointer-events:none}
+#header{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.75));padding:12px 20px;text-align:center;pointer-events:none}
 #header h1{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:clamp(14px,2.5vw,22px);font-weight:400;letter-spacing:2px;color:var(--gualda);text-transform:uppercase}
 #header .sub{font-size:11px;color:var(--cuero);margin-top:2px;letter-spacing:1px}
-#mode-tabs{position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:110;display:flex;background:rgba(10,10,10,.95);border:1px solid var(--borde);overflow-x:auto;max-width:95vw;scrollbar-width:none}
+#mode-tabs{position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:110;display:flex;background:rgba(255,255,255,.95);border:1px solid var(--borde);overflow-x:auto;max-width:95vw;scrollbar-width:none}
 #mode-tabs::-webkit-scrollbar{display:none}
 .mtab{padding:8px 16px;font-size:12px;font-weight:600;color:var(--cuero);cursor:pointer;border:none;background:transparent;white-space:nowrap;transition:all .15s;font-family:Inter,sans-serif;min-height:40px}
-.mtab.active{background:var(--rojo);color:var(--marfil)}
+.mtab.active{background:var(--rojo);color:#FFFFFF}
 .mtab:hover:not(.active){color:var(--gualda)}
-#region-tabs{position:fixed;top:94px;left:50%;transform:translateX(-50%);z-index:100;display:none;gap:4px;background:rgba(10,10,10,.9);border:1px solid var(--borde);padding:4px}
+#region-tabs{position:fixed;top:94px;left:50%;transform:translateX(-50%);z-index:100;display:none;gap:4px;background:rgba(255,255,255,.95);border:1px solid var(--borde);padding:4px}
 #region-tabs.show{display:flex}
 .rtab{padding:4px 12px;font-size:11px;color:var(--cuero);cursor:pointer;border:none;background:transparent;font-family:Inter,sans-serif}
-.rtab.active{background:var(--rojo);color:var(--marfil)}
+.rtab.active{background:var(--rojo);color:#FFFFFF}
 .rtab:hover:not(.active){color:var(--gualda)}
 #map-container{width:100%;height:100%;position:relative;overflow:hidden;cursor:grab}
 #map-container.dragging{cursor:grabbing}
@@ -41,32 +41,32 @@ body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;ov
 .pulse-dot{fill:var(--gualda);opacity:.8;cursor:pointer}
 .pulse-ring{fill:none;stroke:var(--gualda);stroke-width:1;opacity:0;animation:pulse 2s ease-out infinite}
 @keyframes pulse{0%{r:4;opacity:.6}100%{r:18;opacity:0}}
-#dual-toggle{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:110;display:none;background:rgba(10,10,10,.95);border:1px solid var(--borde);padding:4px}
+#dual-toggle{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:110;display:none;background:rgba(255,255,255,.95);border:1px solid var(--borde);padding:4px}
 #dual-toggle.show{display:flex}
 .dtab{padding:8px 20px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;font-family:Inter,sans-serif;white-space:nowrap}
 .dtab[data-layer="leyenda"]{color:#6E6E73}
 .dtab[data-layer="realidad"]{color:var(--cuero)}
 .dtab.active[data-layer="leyenda"]{background:#1D1D1F;color:#FFFFFF}
-.dtab.active[data-layer="realidad"]{background:var(--rojo);color:var(--marfil)}
+.dtab.active[data-layer="realidad"]{background:var(--rojo);color:#FFFFFF}
 .realidad-marker{stroke:var(--rojo);stroke-width:1.5;opacity:.9}
 .marker-label{font-size:8px;fill:var(--cuero);font-family:Inter,sans-serif;pointer-events:none;text-anchor:middle}
 .marker-label-leyenda{fill:#6E6E73}
-#tooltip{position:fixed;display:none;background:rgba(10,10,10,.95);border:1px solid var(--gualda);padding:10px 14px;max-width:300px;z-index:200;pointer-events:none;font-size:13px}
+#tooltip{position:fixed;display:none;background:rgba(255,255,255,.98);border:1px solid var(--gualda);padding:10px 14px;max-width:300px;z-index:200;pointer-events:none;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 #tooltip .tt-name{color:var(--gualda);font-weight:600;font-size:14px;font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 #tooltip .tt-years{color:var(--cuero);font-size:11px;margin-top:2px}
 #tooltip .tt-cat{display:inline-block;padding:2px 8px;font-size:10px;margin-top:4px;color:#fff}
 #tooltip .tt-place{color:var(--cuero);font-size:12px;margin-top:4px}
 #tooltip .tt-campo{color:var(--cuero);font-size:11px;margin-top:2px}
-#tooltip .tt-inn{color:var(--marfil);font-size:11px;margin-top:4px;border-top:1px solid var(--borde);padding-top:4px}
-#legend{position:fixed;bottom:12px;left:12px;z-index:100;background:rgba(10,10,10,.9);border:1px solid var(--borde);padding:10px 14px;font-size:11px;max-width:200px}
+#tooltip .tt-inn{color:var(--cuero);font-size:11px;margin-top:4px;border-top:1px solid var(--borde);padding-top:4px}
+#legend{position:fixed;bottom:12px;left:12px;z-index:100;background:rgba(255,255,255,.95);border:1px solid var(--borde);padding:10px 14px;font-size:11px;max-width:200px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 #legend h3{color:var(--gualda);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;cursor:pointer;font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 .leg-item{display:flex;align-items:center;gap:6px;margin:3px 0;color:var(--cuero)}
 .leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 #controls{position:fixed;bottom:12px;right:12px;z-index:100;display:flex;flex-direction:column;gap:6px}
-#controls button{width:36px;height:36px;border:1px solid var(--borde);background:rgba(10,10,10,.9);color:var(--gualda);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#controls button{width:36px;height:36px;border:1px solid var(--borde);background:rgba(255,255,255,.95);color:var(--gualda);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #controls button:hover{background:var(--superficie);border-color:var(--gualda)}
-#stats{position:fixed;top:94px;right:12px;z-index:100;background:rgba(10,10,10,.9);border:1px solid var(--borde);padding:8px 12px;font-size:11px;color:var(--cuero)}
-.site-nav{background:rgba(10,10,10,.95);border-bottom:1px solid var(--borde);padding:.5rem 60px .5rem 1.5rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:200}
+#stats{position:fixed;top:94px;right:12px;z-index:100;background:rgba(255,255,255,.95);border:1px solid var(--borde);padding:8px 12px;font-size:11px;color:var(--cuero);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.site-nav{background:rgba(255,255,255,.94);border-bottom:1px solid var(--borde);padding:.5rem 60px .5rem 1.5rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:200}
 .site-nav.show{display:flex}
 .site-nav .brand{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--marfil);font-size:1.1rem;font-weight:400;text-decoration:none;margin-right:auto}
 .site-nav .brand-date{font-family:Inter,sans-serif;font-size:.6rem;color:var(--rojo-texto);font-weight:700;letter-spacing:.15em;margin-left:.5rem}
@@ -74,7 +74,7 @@ body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;ov
 .site-nav a{color:var(--cuero);text-decoration:none;font-size:.82rem;padding:.35rem .7rem;transition:all .15s}
 .site-nav a:hover{color:var(--marfil)}
 .site-nav a.active{color:var(--gualda)}
-.nav-toggle{position:fixed;top:10px;right:12px;z-index:201;background:rgba(10,10,10,.85);border:1px solid rgba(170,21,27,0.3);color:var(--marfil);width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-toggle{position:fixed;top:10px;right:12px;z-index:201;background:rgba(255,255,255,.92);border:1px solid var(--borde);color:var(--marfil);width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .nav-toggle:hover{border-color:var(--gualda);color:var(--gualda)}
 @media(max-width:600px){#header .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92vw;margin:2px auto 0}#mode-tabs{top:46px}.mtab{padding:6px 10px;font-size:10px;min-height:36px}#region-tabs{top:86px}.rtab{padding:4px 10px;font-size:10px;min-height:36px}#legend{font-size:10px;padding:6px 10px;max-width:140px}#legend .leg-item{display:none}#legend.expanded .leg-item{display:flex}#stats{font-size:10px;top:86px}#controls button{width:44px;height:44px;font-size:20px}.nav-toggle{top:8px;right:8px;width:44px;height:44px}#dual-toggle{bottom:50px}.dtab{padding:6px 14px;font-size:11px}}
 @media(max-width:480px){.site-nav{padding:.4rem .8rem;gap:.4rem}.site-nav .brand{font-size:.95rem;width:100%}.site-nav a{font-size:.75rem;padding:.25rem .5rem;min-height:44px;display:flex;align-items:center}}
@@ -114,7 +114,7 @@ const RO=[{from:[40.97,-5.66],to:[52.08,4.30],label:"Derecho internacional",who:
 const LM=[{lat:37.39,lon:-5.98,label:"Inquisición",detail:"Tribunal 1478"},{lat:19.43,lon:-99.13,label:"Conquista",detail:"Tenochtitlán 1521"},{lat:-13.53,lon:-71.97,label:"Conquista",detail:"Imperio inca 1533"},{lat:40.42,lon:-3.70,label:"Expulsión",detail:"Judíos 1492, moriscos 1609"},{lat:4.71,lon:-74.07,label:"Colonización",detail:"Nueva Granada"},{lat:-12.05,lon:-77.04,label:"Colonización",detail:"Virreinato del Perú"},{lat:14.60,lon:120.98,label:"Colonización",detail:"Filipinas 1565-1898"}];
 const RM=[{lat:40.97,lon:-5.66,label:"Univ. Salamanca",detail:"Derecho, economía, ciencia",color:"#9b59b6"},{lat:40.49,lon:-3.35,label:"Univ. Alcalá",detail:"Biblia Políglota 1514",color:"#1abc9c"},{lat:19.43,lon:-99.13,label:"UNAM (1551)",detail:"Primera universidad de América",color:"#1abc9c"},{lat:-12.05,lon:-77.04,label:"San Marcos (1551)",detail:"La más antigua de América",color:"#1abc9c"},{lat:40.42,lon:-3.70,label:"Madrid",detail:"Lope, Calderón, Quevedo, Velázquez",color:"#4a90d9"},{lat:37.39,lon:-5.98,label:"Sevilla",detail:"Velázquez, Murillo, Las Casas",color:"#e74c3c"},{lat:37.89,lon:-4.78,label:"Córdoba",detail:"Góngora, Séneca, Averroes, Maimónides",color:"#F1BF00"},{lat:40.66,lon:-4.68,label:"Ávila",detail:"Santa Teresa, San Juan, Victoria",color:"#f39c12"},{lat:42.34,lon:-3.70,label:"Burgos",detail:"Vitoria — derecho de gentes",color:"#9b59b6"},{lat:43.25,lon:-2.93,label:"Vergara",detail:"Elhuyar — tungsteno",color:"#2ecc71"}];
 const IM=[{lat:46.20,lon:6.14,label:"ONU / Ginebra",inn:"Derecho internacional",who:"Francisco de Vitoria",r:8,color:"#9b59b6",innId:"01"},{lat:52.08,lon:4.30,label:"CPI / La Haya",inn:"Tribunal Internacional",who:"Vitoria / Suárez",r:8,color:"#9b59b6",innId:"19"},{lat:38.90,lon:-77.04,label:"Washington",inn:"Estados soberanos",who:"Vitoria → Westfalia",r:7,color:"#9b59b6",innId:"01"},{lat:50.11,lon:8.68,label:"Frankfurt / BCE",inn:"Teoría cuantitativa",who:"Azpilcueta",r:8,color:"#F1BF00",innId:"07"},{lat:51.51,lon:-0.13,label:"Londres",inn:"Banca central",who:"Azpilcueta",r:7,color:"#F1BF00",innId:"07"},{lat:35.68,lon:139.69,label:"Tokio",inn:"Política monetaria",who:"Azpilcueta",r:6,color:"#F1BF00",innId:"07"},{lat:53.35,lon:-6.26,label:"Irlanda",inn:"La patata",who:"Intercambio colombino",r:7,color:"#e67e22",innId:"28"},{lat:52.52,lon:13.41,label:"Alemania",inn:"La patata",who:"Intercambio colombino",r:6,color:"#e67e22",innId:"28"},{lat:41.90,lon:12.50,label:"Italia",inn:"El tomate",who:"Intercambio colombino",r:8,color:"#e67e22",innId:"28"},{lat:37.57,lon:126.98,label:"Corea",inn:"El pimiento (kimchi)",who:"Galeón de Manila",r:7,color:"#e67e22",innId:"28"},{lat:13.76,lon:100.50,label:"Tailandia",inn:"El chile",who:"Galeón de Manila",r:6,color:"#e67e22",innId:"28"},{lat:20.59,lon:78.96,label:"India",inn:"El chile (curry)",who:"Galeón de Manila",r:7,color:"#e67e22",innId:"28"},{lat:48.86,lon:2.35,label:"París",inn:"Novela + teatro",who:"Cervantes / Lope",r:7,color:"#4a90d9",innId:"03"},{lat:55.76,lon:37.62,label:"Moscú",inn:"La novela",who:"Cervantes → Dostoievski",r:6,color:"#4a90d9",innId:"03"},{lat:-34.60,lon:-58.38,label:"Buenos Aires",inn:"Sistema legal",who:"Escuela de Salamanca",r:6,color:"#3498db",innId:"01"},{lat:19.43,lon:-99.13,label:"Ciudad de México",inn:"Derecho + universidad",who:"Múltiples",r:8,color:"#3498db",innId:"24"},{lat:-12.05,lon:-77.04,label:"Lima",inn:"Derecho + universidad",who:"Escuela de Salamanca",r:6,color:"#3498db",innId:"24"},{lat:48.21,lon:16.37,label:"Viena",inn:"Polifonía",who:"Victoria",r:5,color:"#e84393",innId:"26"},{lat:40.42,lon:-3.70,label:"Madrid (Prado)",inn:"Pintura barroca",who:"Velázquez, El Greco",r:7,color:"#e74c3c",innId:"09"},{lat:43.25,lon:-2.93,label:"País Vasco",inn:"Tungsteno (W)",who:"Elhuyar, 1783",r:6,color:"#2ecc71",innId:"27"}];
-const REG={iberia:{cx:-3.5,cy:39.5,scale:14},europa:{cx:5,cy:42,scale:6},americas:{cx:-75,cy:-5,scale:3},all:{cx:-20,cy:30,scale:3}};
+const REG={iberia:{cx:-3.5,cy:39.5,scale:14},europa:{cx:5,cy:42,scale:6},americas:{cx:-75,cy:-5,scale:3},all:{cx:20,cy:25,scale:.45}};
 const svg=document.getElementById('map-svg'),ctr=document.getElementById('map-container'),tt=document.getElementById('tooltip'),st=document.getElementById('stats');
 let md='impacto',rg='iberia',dl='realidad',W,H,px=0,py=0,zm=1,dr=false,dx0,dy0,px0,py0,sel=null;
 function proj(lat,lon,cx,cy,s){const x=(lon-cx)*s,lr=lat*Math.PI/180,cr=cy*Math.PI/180;return{x,y:-(Math.log(Math.tan(Math.PI/4+lr/2))-Math.log(Math.tan(Math.PI/4+cr/2)))*s*180/Math.PI}}

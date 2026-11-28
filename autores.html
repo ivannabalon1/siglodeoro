@@ -10,7 +10,7 @@
   :root{
     --negro:#FFFFFF;--rojo:#0A5FD1;--rojo-texto:#0A5FD1;--gualda:#0A5FD1;--marfil:#1D1D1F;
     --cuero:#6E6E73;--superficie:#F5F5F7;--borde:#D2D2D7;
-    --ultramar:#0A5FD1;--rojo-hover:#084FB0;
+    --ultramar:#146C94;--rojo-hover:#084FB0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
@@ -67,11 +67,11 @@
   .card .imgwrap img{width:100%;height:100%;object-fit:contain;object-position:center 42%;display:block;filter:invert(1);opacity:.85;transition:transform .5s ease}
   .card:hover .imgwrap img,.card:focus-within .imgwrap img{transform:scale(1.035)}
   .card .card-year{position:absolute;top:10px;right:10px;font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:.68rem;font-weight:600;color:var(--cuero);background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.18rem .5rem;border-radius:20px;pointer-events:none}
-  .card .card-body{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .85rem .75rem;background:linear-gradient(180deg,rgba(23,23,28,0) 0%,rgba(23,23,28,.5) 50%,rgba(23,23,28,.92) 100%);pointer-events:none}
+  .card .card-body{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .85rem .75rem;background:linear-gradient(180deg,rgba(23,23,28,0) 0%,rgba(23,23,28,.55) 38%,rgba(23,23,28,.9) 62%,rgba(23,23,28,.97) 100%);pointer-events:none}
   .card .tier-tag{margin-bottom:.3rem}
-  .card h3{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0 0 .15rem;font-size:1rem;font-weight:600;color:#F5F5F7;line-height:1.25}
-  .card .meta{font-size:.72rem;color:rgba(245,245,247,.78);margin-bottom:.1rem}
-  .card .campo{font-size:.72rem;color:rgba(245,245,247,.62)}
+  .card h3{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0 0 .15rem;font-size:1rem;font-weight:600;color:#F5F5F7;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+  .card .meta{font-size:.72rem;color:rgba(245,245,247,.85);margin-bottom:.1rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .card .campo{font-size:.72rem;color:rgba(245,245,247,.72);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 
   /* Tier tags */
   .tier-tag{display:inline-block;font-size:.65rem;font-weight:700;padding:.15rem .5rem;margin-bottom:.4rem;letter-spacing:.06em;text-transform:uppercase;border-radius:4px}
@@ -79,9 +79,11 @@
   .tier-2{background:var(--gualda);color:#FFFFFF}
   .tier-3{background:var(--cuero);color:#FFFFFF}
   .tier-anexo{background:transparent;color:var(--ultramar);border:1px solid var(--ultramar)}
+  /* Sobre fondos oscuros (overlay de card y hero de ficha), el badge transparente pierde contraste (3:1, falla AA) */
+  .card .tier-anexo,.ficha-hero .tier-anexo{background:rgba(255,255,255,.88);border-color:transparent}
 
   /* Modal — esquinas rectas */
-  dialog{max-width:640px;width:92%;border:none;padding:0;background:var(--superficie);color:var(--marfil);overscroll-behavior:contain}
+  dialog{max-width:640px;width:92%;border:none;padding:0;background:var(--superficie);color:var(--marfil);overscroll-behavior:contain;margin:auto}
   dialog::backdrop{background:rgba(0,0,0,.7)}
   .modal-flag{height:1px;background:var(--borde)}
   .modal-inner{padding:0}
@@ -106,7 +108,7 @@
   /* Tabs */
   .tabbar{display:flex;gap:.3rem;border-bottom:1px solid var(--borde);margin:.8rem 0 1rem}
   .tabbtn{background:none;border:none;border-bottom:2px solid transparent;padding:.5rem .3rem;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--cuero);cursor:pointer}
-  .tabbtn.active{color:var(--rojo-texto);border-bottom:3px solid var(--rojo);background:rgba(170,21,27,.06)}
+  .tabbtn.active{color:var(--rojo-texto);border-bottom:3px solid var(--rojo);background:rgba(10,95,209,.06)}
   .tabbtn:hover{color:var(--marfil)}
   .tabpanel{display:none}
   .tabpanel.active{display:block}
@@ -115,7 +117,7 @@
   .innov-label{font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gualda);font-weight:600;margin:0 0 .3rem}
 
   /* Influence section — "Por qué importa en 2032" */
-  .influencia{background:rgba(170,21,27,0.06);padding:1rem;margin-top:1rem;border-left:4px solid var(--rojo)}
+  .influencia{background:rgba(10,95,209,0.06);padding:1rem;margin-top:1rem;border-left:4px solid var(--rojo)}
   .influencia-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rojo-texto);font-weight:700;margin-bottom:.4rem}
   .influencia p{font-size:.88rem;line-height:1.6;margin:0}
 
@@ -394,7 +396,7 @@ function render(){
   grid.innerHTML = filtered.map((a,i) => {
     const year = getYear(a.anos);
     const imgHtml = a.imagen
-      ? `<div class="imgwrap"><img src="${a.imagen}" loading="lazy" alt="${a.nombre}">${year ? `<span class="card-year">${year}</span>` : ''}</div>`
+      ? `<div class="imgwrap"><img src="${a.imagen}" loading="lazy" decoding="async" alt="${a.nombre}" onerror="this.closest('.imgwrap').classList.add('img-fallback');this.remove()">${year ? `<span class="card-year">${year}</span>` : ''}</div>`
       : `<div class="monogram">${year ? `<span class="card-year">${year}</span>` : ''}<div class="monogram-letter">${getInitial(a.nombre)}</div></div>`;
     return `<div class="card" data-idx="${data.indexOf(a)}">
       <div class="card-flag"></div>
