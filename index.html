@@ -160,21 +160,25 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 }
 .inn-dialog-close {
     position: absolute;
-    top: .8rem;
-    right: .8rem;
+    top: 1rem;
+    right: 1rem;
     background: var(--superficie);
     border: 1px solid var(--borde);
-    color: var(--marfil);
-    width: 44px;
-    height: 44px;
-    font-size: 1.2rem;
+    border-radius: 50%;
+    color: var(--cuero);
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    line-height: 1;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    transition: all .15s;
 }
-.inn-dialog-close:hover { border-color: var(--rojo); color: var(--gualda); }
+.inn-dialog-close:hover { border-color: var(--rojo); color: var(--gualda); background: var(--negro); }
 .inn-dialog-prev, .inn-dialog-next {
     position: fixed;
     top: 50%;
@@ -699,53 +703,60 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 }
 .slider-track::-webkit-scrollbar { display: none; }
 .slider-card {
-    flex: 0 0 220px;
+    flex: 0 0 280px;
     scroll-snap-align: start;
     background: var(--superficie);
     border: 1px solid var(--borde);
-    padding: 1.2rem 1rem;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0 0 1rem;
     cursor: pointer;
-    transition: all .2s;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s;
     display: flex;
     flex-direction: column;
     gap: .4rem;
-    min-height: 226px;
+    min-height: 300px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
 }
 .slider-card:hover {
-    border-color: var(--rojo);
-    transform: translateY(-2px);
+    border-color: var(--borde);
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 16px 32px rgba(0,0,0,.16);
+    z-index: 2;
 }
 .slider-card:active {
-    background: rgba(10,95,209,.1);
-    border-color: var(--rojo);
-    transform: none;
+    transform: translateY(-2px) scale(1.01);
 }
 .sc-icon {
     font-size: 1.6rem;
     line-height: 1;
     display: flex;
     justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(10,95,209,.07), rgba(10,95,209,0));
+    padding: 1.4rem 0 .6rem;
 }
 .sc-icon img {
-    width: 92px;
-    height: 92px;
+    width: 184px;
+    height: 184px;
     display: block;
+    margin: 0 auto;
     filter: invert(1) brightness(.35);
     opacity: 1;
 }
-@media (max-width:600px){ .sc-icon img { width: 72px; height: 72px; } }
+@media (max-width:600px){ .sc-icon img { width: 130px; height: 130px; } }
 .inn-dialog-icon {
     display: flex;
     justify-content: center;
     margin-bottom: 1.2rem;
 }
 .inn-dialog-icon img {
-    width: 150px;
-    height: 150px;
+    width: 220px;
+    height: 220px;
     display: block;
     filter: invert(1) brightness(.35);
 }
-@media (max-width:600px){ .inn-dialog-icon img { width: 100px; height: 100px; } }
+@media (max-width:600px){ .inn-dialog-icon img { width: 150px; height: 150px; } }
 .sc-num {
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: .75rem;
@@ -757,6 +768,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     font-size: .95rem;
     color: var(--marfil);
     line-height: 1.25;
+    padding: 0 1rem;
 }
 .sc-campo {
     font-size:.68rem;
@@ -764,19 +776,22 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     text-transform: uppercase;
     letter-spacing: .08em;
     font-weight: 600;
+    padding: 0 1rem;
 }
 .sc-summary {
     font-size: .72rem;
     color: var(--cuero);
     line-height: 1.5;
     flex: 1;
+    padding: 0 1rem;
 }
 @media (max-width: 480px) {
-    .slider-card { flex: 0 0 160px; min-height: 186px; padding: .8rem .7rem; gap: .3rem; }
-    .sc-icon { font-size: 1.3rem; }
-    .sc-title { font-size: .8rem; }
-    .sc-summary { font-size:.68rem; }
-    .sc-campo { font-size:.6rem; }
+    .slider-card { flex: 0 0 195px; min-height: 240px; padding: 0 0 .7rem; gap: .3rem; }
+    .sc-icon { font-size: 1.3rem; padding: 1rem 0 .4rem; }
+    .sc-icon img { width: 110px; height: 110px; }
+    .sc-title { font-size: .8rem; padding: 0 .7rem; }
+    .sc-summary { font-size:.68rem; padding: 0 .7rem; }
+    .sc-campo { font-size:.6rem; padding: 0 .7rem; }
     .slider-section { padding: 1rem .8rem .8rem; }
     .slider-header h2 { font-size: 1rem; }
     .slider-arrow { width: 44px; height: 44px; }
@@ -1019,70 +1034,70 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 <div class="slider-card" data-inn="21" data-family="ciencia" onclick="openInnDialog('21')">
   <div class="sc-icon"><img src="assets/icons/card-21.png" alt="" loading="lazy"></div>
   <div class="sc-num">21</div>
-  <div class="sc-title">Cirugía moderna y medicina experimental</div>
+  <div class="sc-title">Cirugía Moderna y Medicina Experimental</div>
   <div class="sc-campo">Medicina</div>
   <div class="sc-summary">En Córdoba, hacia el año 1000, un médico llamado Abu al-Qasim al-Zahrawi —Abulcasis para los europeos— completó el Kitab…</div>
 </div>
 <div class="slider-card" data-inn="22" data-family="ciencia" onclick="openInnDialog('22')">
   <div class="sc-icon"><img src="assets/icons/card-22.png" alt="" loading="lazy"></div>
   <div class="sc-num">22</div>
-  <div class="sc-title">Física de la caída libre y la aceleración uniforme</div>
+  <div class="sc-title">Física de la Caída Libre y la Aceleración Uniforme</div>
   <div class="sc-campo">Física</div>
   <div class="sc-summary">En 1551, un fraile dominico de Salamanca llamado Domingo de Soto (1494-1560) publicó una idea que tardaría medio siglo en…</div>
 </div>
 <div class="slider-card" data-inn="23" data-family="ciencia" onclick="openInnDialog('23')">
   <div class="sc-icon"><img src="assets/icons/card-23.png" alt="" loading="lazy"></div>
   <div class="sc-num">23</div>
-  <div class="sc-title">Astronomía de precisión y navegación oceánica</div>
+  <div class="sc-title">Astronomía de Precisión y Navegación Oceánica</div>
   <div class="sc-campo">Astronomía / Navegación</div>
   <div class="sc-summary">En la Toledo del siglo XI, un astrónomo llamado Abu Ishaq Ibrahim ibn Yahya al-Naqqash al-Zarqali — Azarquiel para los europeos —…</div>
 </div>
 <div class="slider-card" data-inn="24" data-family="pensamiento" onclick="openInnDialog('24')">
   <div class="sc-icon"><img src="assets/icons/card-24.png" alt="" loading="lazy"></div>
   <div class="sc-num">24</div>
-  <div class="sc-title">El sistema educativo moderno</div>
+  <div class="sc-title">El Sistema Educativo Moderno</div>
   <div class="sc-campo">Educación</div>
   <div class="sc-summary">En 1599, la Compañía de Jesús publicó la Ratio Studiorum, el primer plan educativo estandarizado de la historia: un sistema…</div>
 </div>
 <div class="slider-card" data-inn="25" data-family="literatura" onclick="openInnDialog('25')">
   <div class="sc-icon"><img src="assets/icons/card-25.png" alt="" loading="lazy"></div>
   <div class="sc-num">25</div>
-  <div class="sc-title">Voces femeninas y proto-feminismo literario</div>
+  <div class="sc-title">Voces Femeninas y Proto-Feminismo Literario</div>
   <div class="sc-campo">Literatura / Derechos de la mujer</div>
   <div class="sc-summary">En 1637, en la España de Felipe IV, una mujer llamada María de Zayas y Sotomayor publicó sus Novelas amorosas y ejemplares, donde…</div>
 </div>
 <div class="slider-card" data-inn="26" data-family="literatura" onclick="openInnDialog('26')">
   <div class="sc-icon"><img src="assets/icons/card-26.png" alt="" loading="lazy"></div>
   <div class="sc-num">26</div>
-  <div class="sc-title">Polifonía sacra y el nacimiento de la música devocional moderna</div>
+  <div class="sc-title">Polifonía Sacra y el Nacimiento de la Música Devocional Moderna</div>
   <div class="sc-campo">Música</div>
   <div class="sc-summary">En 1544, una colección de misas impresas en Roma llevó la firma de un sevillano: Cristóbal de Morales (c. 1500-1553) se convirtió…</div>
 </div>
 <div class="slider-card" data-inn="27" data-family="ciencia" onclick="openInnDialog('27')">
   <div class="sc-icon"><img src="assets/icons/card-27.png" alt="" loading="lazy"></div>
   <div class="sc-num">27</div>
-  <div class="sc-title">El wolframio y la ciencia de materiales moderna</div>
+  <div class="sc-title">El Wolframio y la Ciencia de Materiales Moderna</div>
   <div class="sc-campo">Química / Industria</div>
   <div class="sc-summary">En 1783, en un laboratorio del Real Seminario de Vergara — una escuela técnica financiada por la Sociedad Bascongada de Amigos…</div>
 </div>
 <div class="slider-card" data-inn="28" data-family="economia" onclick="openInnDialog('28')">
   <div class="sc-icon"><img src="assets/icons/card-28.png" alt="" loading="lazy"></div>
   <div class="sc-num">28</div>
-  <div class="sc-title">La revolución alimentaria global (Intercambio Colombino)</div>
+  <div class="sc-title">La Revolución Alimentaria Global (Intercambio Colombino)</div>
   <div class="sc-campo">Alimentación / Agricultura</div>
   <div class="sc-summary">Ninguna innovación del Siglo de Oro cambió más la vida cotidiana de más personas que algo que nadie planeó: el intercambio de…</div>
 </div>
 <div class="slider-card" data-inn="29" data-family="exploracion" onclick="openInnDialog('29')">
   <div class="sc-icon"><img src="assets/icons/card-29.png" alt="" loading="lazy"></div>
   <div class="sc-num">29</div>
-  <div class="sc-title">Arquitectura como lenguaje de Estado</div>
+  <div class="sc-title">Arquitectura como Lenguaje de Estado</div>
   <div class="sc-campo">Arquitectura</div>
   <div class="sc-summary">En 1563, Felipe II encargó a Juan de Herrera un edificio que fuera a la vez palacio, monasterio, panteón y biblioteca: El…</div>
 </div>
 <div class="slider-card" data-inn="30" data-family="exploracion" onclick="openInnDialog('30')">
   <div class="sc-icon"><img src="assets/icons/card-30.png" alt="" loading="lazy"></div>
   <div class="sc-num">30</div>
-  <div class="sc-title">Ingeniería naval y los arsenales del Rey</div>
+  <div class="sc-title">Ingeniería Naval y los Arsenales del Rey</div>
   <div class="sc-campo">Ingeniería</div>
   <div class="sc-summary">En 1749, un oficial de la Armada española llamado Jorge Juan y Santacilia llegó a Londres con el alias de «Mr. Josues». Su…</div>
 </div>
@@ -1116,16 +1131,16 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 <a href="#innovacion-18" data-family="exploracion"><span class="toc-num">18</span> Cartografía Oceánica: el Primer Sistema Estatal de Mapas</a>
 <a href="#innovacion-19" data-family="derecho"><span class="toc-num">19</span> Guerra Justa y Derecho Internacional Humanitario</a>
 <a href="#innovacion-20" data-family="derecho"><span class="toc-num">20</span> Soberanía Popular: del Aula de Salamanca al Artículo 21 de la DUDH</a>
-<a href="#innovacion-21" data-family="ciencia"><span class="toc-num">21</span> Cirugía moderna y medicina experimental</a>
-<a href="#innovacion-22" data-family="ciencia"><span class="toc-num">22</span> Física de la caída libre y la aceleración uniforme</a>
-<a href="#innovacion-23" data-family="ciencia"><span class="toc-num">23</span> Astronomía de precisión y navegación oceánica</a>
-<a href="#innovacion-24" data-family="pensamiento"><span class="toc-num">24</span> El sistema educativo moderno</a>
-<a href="#innovacion-25" data-family="literatura"><span class="toc-num">25</span> Voces femeninas y proto-feminismo literario</a>
-<a href="#innovacion-26" data-family="literatura"><span class="toc-num">26</span> Polifonía sacra y el nacimiento de la música devocional moderna</a>
-<a href="#innovacion-27" data-family="ciencia"><span class="toc-num">27</span> El wolframio y la ciencia de materiales moderna</a>
-<a href="#innovacion-28" data-family="economia"><span class="toc-num">28</span> La revolución alimentaria global (Intercambio Colombino)</a>
-<a href="#innovacion-29" data-family="exploracion"><span class="toc-num">29</span> Arquitectura como lenguaje de Estado</a>
-<a href="#innovacion-30" data-family="exploracion"><span class="toc-num">30</span> Ingeniería naval y los arsenales del Rey</a>
+<a href="#innovacion-21" data-family="ciencia"><span class="toc-num">21</span> Cirugía Moderna y Medicina Experimental</a>
+<a href="#innovacion-22" data-family="ciencia"><span class="toc-num">22</span> Física de la Caída Libre y la Aceleración Uniforme</a>
+<a href="#innovacion-23" data-family="ciencia"><span class="toc-num">23</span> Astronomía de Precisión y Navegación Oceánica</a>
+<a href="#innovacion-24" data-family="pensamiento"><span class="toc-num">24</span> El Sistema Educativo Moderno</a>
+<a href="#innovacion-25" data-family="literatura"><span class="toc-num">25</span> Voces Femeninas y Proto-Feminismo Literario</a>
+<a href="#innovacion-26" data-family="literatura"><span class="toc-num">26</span> Polifonía Sacra y el Nacimiento de la Música Devocional Moderna</a>
+<a href="#innovacion-27" data-family="ciencia"><span class="toc-num">27</span> El Wolframio y la Ciencia de Materiales Moderna</a>
+<a href="#innovacion-28" data-family="economia"><span class="toc-num">28</span> La Revolución Alimentaria Global (Intercambio Colombino)</a>
+<a href="#innovacion-29" data-family="exploracion"><span class="toc-num">29</span> Arquitectura como Lenguaje de Estado</a>
+<a href="#innovacion-30" data-family="exploracion"><span class="toc-num">30</span> Ingeniería Naval y los Arsenales del Rey</a>
     </div>
 </div>
 
@@ -1740,7 +1755,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-21" data-family="ciencia">
         <div class="inn-header">
             <span class="inn-num">21</span><span class="inn-total">/30</span>
-            <h2>Cirugía moderna y medicina experimental</h2>
+            <h2>Cirugía Moderna y Medicina Experimental</h2>
             <span class="inn-campo">Medicina</span>
         </div>
 
@@ -1766,7 +1781,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-22" data-family="ciencia">
         <div class="inn-header">
             <span class="inn-num">22</span><span class="inn-total">/30</span>
-            <h2>Física de la caída libre y la aceleración uniforme</h2>
+            <h2>Física de la Caída Libre y la Aceleración Uniforme</h2>
             <span class="inn-campo">Física</span>
         </div>
 
@@ -1792,7 +1807,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-23" data-family="ciencia">
         <div class="inn-header">
             <span class="inn-num">23</span><span class="inn-total">/30</span>
-            <h2>Astronomía de precisión y navegación oceánica</h2>
+            <h2>Astronomía de Precisión y Navegación Oceánica</h2>
             <span class="inn-campo">Astronomía / Navegación</span>
         </div>
 
@@ -1818,7 +1833,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-24" data-family="pensamiento">
         <div class="inn-header">
             <span class="inn-num">24</span><span class="inn-total">/30</span>
-            <h2>El sistema educativo moderno</h2>
+            <h2>El Sistema Educativo Moderno</h2>
             <span class="inn-campo">Educación</span>
         </div>
 
@@ -1844,7 +1859,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-25" data-family="literatura">
         <div class="inn-header">
             <span class="inn-num">25</span><span class="inn-total">/30</span>
-            <h2>Voces femeninas y proto-feminismo literario</h2>
+            <h2>Voces Femeninas y Proto-Feminismo Literario</h2>
             <span class="inn-campo">Literatura / Derechos de la mujer</span>
         </div>
 
@@ -1870,7 +1885,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-26" data-family="literatura">
         <div class="inn-header">
             <span class="inn-num">26</span><span class="inn-total">/30</span>
-            <h2>Polifonía sacra y el nacimiento de la música devocional moderna</h2>
+            <h2>Polifonía Sacra y el Nacimiento de la Música Devocional Moderna</h2>
             <span class="inn-campo">Música</span>
         </div>
 
@@ -1896,7 +1911,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-27" data-family="ciencia">
         <div class="inn-header">
             <span class="inn-num">27</span><span class="inn-total">/30</span>
-            <h2>El wolframio y la ciencia de materiales moderna</h2>
+            <h2>El Wolframio y la Ciencia de Materiales Moderna</h2>
             <span class="inn-campo">Química / Industria</span>
         </div>
 
@@ -1922,7 +1937,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-28" data-family="economia">
         <div class="inn-header">
             <span class="inn-num">28</span><span class="inn-total">/30</span>
-            <h2>La revolución alimentaria global (Intercambio Colombino)</h2>
+            <h2>La Revolución Alimentaria Global (Intercambio Colombino)</h2>
             <span class="inn-campo">Alimentación / Agricultura</span>
         </div>
 
@@ -1948,7 +1963,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-29" data-family="exploracion">
         <div class="inn-header">
             <span class="inn-num">29</span><span class="inn-total">/30</span>
-            <h2>Arquitectura como lenguaje de Estado</h2>
+            <h2>Arquitectura como Lenguaje de Estado</h2>
             <span class="inn-campo">Arquitectura</span>
         </div>
 
@@ -1974,7 +1989,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <article class="innovation" id="innovacion-30" data-family="exploracion">
         <div class="inn-header">
             <span class="inn-num">30</span><span class="inn-total">/30</span>
-            <h2>Ingeniería naval y los arsenales del Rey</h2>
+            <h2>Ingeniería Naval y los Arsenales del Rey</h2>
             <span class="inn-campo">Ingeniería</span>
         </div>
 
