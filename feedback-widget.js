@@ -41,6 +41,11 @@ style.textContent = `
 #ctx-fb-btn span{color:#FFFFFF;font-family:Inter,sans-serif;font-size:.82rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .12s}
 #ctx-fb-btn:hover span,#ctx-fb-btn:focus-visible span{opacity:1}
 @media(max-width:480px){#ctx-fb-btn:hover,#ctx-fb-btn:focus-visible{width:48px;padding:0;justify-content:center;border-radius:50%}#ctx-fb-btn:hover span,#ctx-fb-btn:focus-visible span{opacity:0}}
+#ctx-fb-coach{position:fixed;bottom:78px;right:20px;z-index:8999;max-width:220px;background:#1D1D1F;color:#FFFFFF;font-family:Inter,sans-serif;font-size:.76rem;line-height:1.4;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+#ctx-fb-coach.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#ctx-fb-coach::after{content:'';position:absolute;bottom:-6px;right:20px;width:12px;height:12px;background:#1D1D1F;transform:rotate(45deg)}
+#ctx-fb-coach button{display:block;margin-top:6px;background:none;border:none;color:#9bb8e8;font-family:Inter,sans-serif;font-size:.72rem;cursor:pointer;padding:0;text-decoration:underline}
+@media(max-width:480px){#ctx-fb-coach{right:16px;bottom:74px;max-width:190px}}
 #ctx-fb-tooltip{font-weight:600;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 `;
 document.head.appendChild(style);
@@ -268,5 +273,30 @@ btn.addEventListener('click', () => {
   showDialog('', page);
 });
 document.body.appendChild(btn);
+
+// One-time coachmark explaining both ways to leave feedback (shown once per browser)
+try {
+  if (!localStorage.getItem('ctx-fb-coach-seen')) {
+    const coach = document.createElement('div');
+    coach.id = 'ctx-fb-coach';
+    coach.innerHTML = 'Selecciona cualquier texto de la página para comentarlo, o pulsa aquí para dejar un comentario general.<button type="button">Entendido</button>';
+    document.body.appendChild(coach);
+    const dismissCoach = () => {
+      coach.classList.remove('show');
+      localStorage.setItem('ctx-fb-coach-seen', '1');
+      setTimeout(() => coach.remove(), 300);
+    };
+    setTimeout(() => coach.classList.add('show'), 1200);
+    coach.querySelector('button').addEventListener('click', dismissCoach);
+    setTimeout(dismissCoach, 9000);
+    btn.addEventListener('click', dismissCoach, {once:true});
+    document.addEventListener('mouseup', function onFirstSelection(){
+      if (document.getSelection().toString().trim().length > 2) {
+        dismissCoach();
+        document.removeEventListener('mouseup', onFirstSelection);
+      }
+    });
+  }
+} catch(e) {}
 
 })();
