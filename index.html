@@ -688,6 +688,18 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     opacity: 1;
 }
 @media (max-width:600px){ .sc-icon img { width: 72px; height: 72px; } }
+.inn-dialog-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+}
+.inn-dialog-icon img {
+    width: 150px;
+    height: 150px;
+    display: block;
+    filter: invert(1) brightness(.35);
+}
+@media (max-width:600px){ .inn-dialog-icon img { width: 100px; height: 100px; } }
 .sc-num {
     font-family: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: .75rem;
@@ -2083,7 +2095,8 @@ function openInnDialog(id){
         overlay.addEventListener('cancel', () => { overlay.style.display = 'none'; document.body.style.overflow = ''; });
         document.body.appendChild(overlay);
     }
-    overlay.innerHTML = '<div class="inn-dialog"><button class="inn-dialog-close" onclick="document.getElementById(\'inn-dialog-overlay\').close()">&#x2715;</button>' + article.innerHTML + '</div>';
+    const iconNum = normId.padStart(2,'0');
+    overlay.innerHTML = '<div class="inn-dialog"><button class="inn-dialog-close" onclick="document.getElementById(\'inn-dialog-overlay\').close()">&#x2715;</button><div class="inn-dialog-icon"><img src="assets/icons/card-' + iconNum + '.png" alt=""></div>' + article.innerHTML + '</div>';
     overlay.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     overlay.showModal();
