@@ -298,7 +298,6 @@
 <a href="cronologia.html">Cronología</a>
 <a href="autores.html" class="active">Autores</a>
 <a href="mapa.html">Mapa</a>
-<a href="grafo.html">Grafo</a>
 <a href="en-venta.html">Comprar</a>
 <a href="cerca.html">GPS</a>
 </div>
@@ -964,7 +963,7 @@ window.addEventListener('popstate', (e) => {
         </div>
       </div>
       <div class="modal-body">
-      ${a.imagen_credito ? `<div class="imgcredit" style="margin-left:0">${a.imagen_credito}</div>` : (!a.imagen ? `<div class="imgcredit" style="margin-left:0">No se conserva un retrato documentado de ${a.nombre}</div>` : '')}
+      ${(!a.imagen) ? `<div class="imgcredit" style="margin-left:0">No se conserva un retrato documentado de ${a.nombre}</div>` : ''}
       <div class="tabbar">
         <button class="tabbtn active" data-tab="bio">Biografía</button>
         <button class="tabbtn" data-tab="innov">Legado</button>

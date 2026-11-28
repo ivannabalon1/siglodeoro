@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>30 Innovaciones — La Leyenda Negra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
     --negro: #FFFFFF;
@@ -155,7 +155,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     border: 1px solid var(--borde);
     max-width: 800px;
     width: 100%;
-    padding: 2rem 2rem 2.5rem;
+    padding: 2.5rem 3rem 3rem;
     position: relative;
 }
 .inn-dialog-close {
@@ -357,13 +357,25 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 
 /* Narrative paragraph */
 .inn-narrativo {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
 }
 .inn-narrativo p {
-    font-size: .95rem;
-    line-height: 1.8;
+    font-family: Lora, Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.85;
     color: var(--marfil);
-    text-align: justify;
+    text-align: left;
+    letter-spacing: .005em;
+}
+.inn-narrativo p::first-letter {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 3.4em;
+    line-height: .78;
+    float: left;
+    padding: .04em .08em 0 0;
+    color: var(--gualda);
 }
 
 /* Chain section */
@@ -725,62 +737,6 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     line-height: 1.5;
     flex: 1;
 }
-
-/* Preview: estilo inspirado en las cards de Apple TV (ejemplo, solo card 01) */
-.slider-card--tv {
-    flex: 0 0 280px;
-    aspect-ratio: 16/10;
-    min-height: 0;
-    padding: 0;
-    border: none;
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-    background: linear-gradient(135deg, var(--gualda), #083a82 85%);
-    justify-content: flex-end;
-    gap: 0;
-}
-.slider-card--tv:hover { transform: none; }
-.slider-card--tv .sc-icon {
-    position: absolute;
-    inset: 0;
-    justify-content: center;
-    align-items: center;
-    opacity: .3;
-}
-.slider-card--tv .sc-icon img {
-    width: 60%;
-    height: 60%;
-    filter: brightness(0) invert(1);
-}
-.slider-card--tv .sc-num { display: none; }
-.slider-card--tv .sc-campo {
-    position: relative;
-    z-index: 2;
-    align-self: flex-start;
-    background: rgba(255,255,255,.2);
-    color: #FFFFFF;
-    padding: 4px 11px;
-    border-radius: 999px;
-    margin: 14px 0 0 14px;
-    font-size: .6rem;
-    letter-spacing: .05em;
-}
-.slider-card--tv .sc-title {
-    position: relative;
-    z-index: 2;
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 1.05rem;
-    line-height: 1.25;
-    padding: 20px 14px 16px;
-    margin-top: auto;
-    background: linear-gradient(to top, rgba(0,0,0,.6), transparent 75%);
-}
-.slider-card--tv .sc-summary { display: none; }
-@media (max-width: 480px) {
-    .slider-card--tv { flex: 0 0 220px; }
-}
 @media (max-width: 480px) {
     .slider-card { flex: 0 0 160px; min-height: 186px; padding: .8rem .7rem; gap: .3rem; }
     .sc-icon { font-size: 1.3rem; }
@@ -850,7 +806,6 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     <a href="cronologia.html">Cronología</a>
     <a href="autores.html">Autores</a>
     <a href="mapa.html">Mapa</a>
-    <a href="grafo.html">Grafo</a>
     <a href="en-venta.html">Comprar</a>
     <a href="cerca.html">GPS</a>
     </div>
@@ -859,7 +814,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 <!-- Hero -->
 <section class="hero">
     <h1>30 ideas españolas que cambiaron el mundo</h1>
-    <p class="intro">Treinta innovaciones intelectuales nacidas en la Pen&iacute;nsula Ib&eacute;rica entre los siglos XI y XIX que configuraron el derecho, la ciencia, la econom&iacute;a y la cultura de Occidente.</p>
+    <p class="intro">Un legado nacido en forma de innovaci&oacute;n en el Siglo de Oro que configuraron el derecho, la ciencia, la econom&iacute;a y la cultura de Occidente.</p>
 </section>
 
 <div class="family-filters" id="family-filters">
@@ -887,7 +842,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
   </div>
 </div>
 <div class="slider-track" id="slider-track">
-<div class="slider-card slider-card--tv" data-inn="01" data-family="derecho" onclick="openInnDialog('01')">
+<div class="slider-card" data-inn="01" data-family="derecho" onclick="openInnDialog('01')">
   <div class="sc-icon"><img src="assets/icons/card-01.png" alt="" loading="lazy"></div>
   <div class="sc-num">01</div>
   <div class="sc-title">Derecho Internacional Moderno</div>
@@ -1117,16 +1072,16 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 <a href="#innovacion-8" data-family="literatura"><span class="toc-num">08</span> Realismo Social en la Literatura</a>
 <a href="#innovacion-9" data-family="literatura"><span class="toc-num">09</span> Arte Moderno: de la Representación a la Expresión</a>
 <a href="#innovacion-10" data-family="ciencia"><span class="toc-num">10</span> Salud Pública Global y Vacunación Universal</a>
-<a href="#innovacion-11" data-family="ciencia"><span class="toc-num">11</span> BIODIVERSIDAD Y PRECURSORES DE LA EVOLUCIÓN</a>
-<a href="#innovacion-12" data-family="pensamiento"><span class="toc-num">12</span> ETNOGRAFÍA Y ANTROPOLOGÍA MODERNA</a>
-<a href="#innovacion-13" data-family="pensamiento"><span class="toc-num">13</span> LINGÜÍSTICA: LA GRAMÁTICA DE LAS LENGUAS VIVAS</a>
-<a href="#innovacion-14" data-family="ciencia"><span class="toc-num">14</span> GEODESIA: LA FORMA DE LA TIERRA Y EL SISTEMA MÉTRICO</a>
-<a href="#innovacion-15" data-family="economia"><span class="toc-num">15</span> EL ESTADO DEL BIENESTAR: ASISTENCIA SOCIAL PÚBLICA</a>
-<a href="#innovacion-16" data-family="economia"><span class="toc-num">16</span> ECONOMÍA DE MERCADO: TEORÍA DEL DINERO Y EL PRECIO JUSTO</a>
-<a href="#innovacion-17" data-family="pensamiento"><span class="toc-num">17</span> MÍSTICA E INTROSPECCIÓN PSICOLÓGICA</a>
-<a href="#innovacion-18" data-family="exploracion"><span class="toc-num">18</span> CARTOGRAFÍA OCEÁNICA: EL PRIMER SISTEMA ESTATAL DE MAPAS</a>
-<a href="#innovacion-19" data-family="derecho"><span class="toc-num">19</span> GUERRA JUSTA Y DERECHO INTERNACIONAL HUMANITARIO</a>
-<a href="#innovacion-20" data-family="derecho"><span class="toc-num">20</span> SOBERANÍA POPULAR: DEL AULA DE SALAMANCA AL ARTÍCULO 21 DE LA DUDH</a>
+<a href="#innovacion-11" data-family="ciencia"><span class="toc-num">11</span> Biodiversidad y Precursores de la Evolución</a>
+<a href="#innovacion-12" data-family="pensamiento"><span class="toc-num">12</span> Etnografía y Antropología Moderna</a>
+<a href="#innovacion-13" data-family="pensamiento"><span class="toc-num">13</span> Lingüística: la Gramática de las Lenguas Vivas</a>
+<a href="#innovacion-14" data-family="ciencia"><span class="toc-num">14</span> Geodesia: la Forma de la Tierra y el Sistema Métrico</a>
+<a href="#innovacion-15" data-family="economia"><span class="toc-num">15</span> El Estado del Bienestar: Asistencia Social Pública</a>
+<a href="#innovacion-16" data-family="economia"><span class="toc-num">16</span> Economía de Mercado: Teoría del Dinero y el Precio Justo</a>
+<a href="#innovacion-17" data-family="pensamiento"><span class="toc-num">17</span> Mística e Introspección Psicológica</a>
+<a href="#innovacion-18" data-family="exploracion"><span class="toc-num">18</span> Cartografía Oceánica: el Primer Sistema Estatal de Mapas</a>
+<a href="#innovacion-19" data-family="derecho"><span class="toc-num">19</span> Guerra Justa y Derecho Internacional Humanitario</a>
+<a href="#innovacion-20" data-family="derecho"><span class="toc-num">20</span> Soberanía Popular: del Aula de Salamanca al Artículo 21 de la DUDH</a>
 <a href="#innovacion-21" data-family="ciencia"><span class="toc-num">21</span> Cirugía moderna y medicina experimental</a>
 <a href="#innovacion-22" data-family="ciencia"><span class="toc-num">22</span> Física de la caída libre y la aceleración uniforme</a>
 <a href="#innovacion-23" data-family="ciencia"><span class="toc-num">23</span> Astronomía de precisión y navegación oceánica</a>
@@ -1204,7 +1159,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
 
         <div class="en-coleccion">
         <span class="col-label">En la colección</span>
-        <p><strong>Séneca</strong> — <em>21 piezas incluyendo incunable de las Tragedias</em><br><span class="col-desc">Precedente estoico de la dignidad humana — colección excepcional</span></p>
+        <p><strong>Séneca</strong> — <em>21 piezas incluyendo 4 incunables.</em><br><span class="col-desc">Precedente estoico de la dignidad humana — colección excepcional</span></p>
     </div>
         <a href="#pagetop" class="back-to-top-link">&#9650; Volver al inicio</a>
     </article>
