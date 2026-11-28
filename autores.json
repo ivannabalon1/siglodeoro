@@ -9370,20 +9370,20 @@
     "nombre": "Seneca",
     "anos": "c.4 a.C.-65 d.C.",
     "categoria": "Filosofia",
-    "campo": "Filosofia moral y estoicismo",
+    "campo": "Filosofía moral y estoicismo",
     "tier": "anexo",
     "periodo_tipo": "precursor",
     "justificacion": "Fundador de la tradicion senequista espanola, corriente filosofica documentada que impregno el pensamiento del Siglo de Oro. Quevedo lo edito (1612), lo cito mas de cien veces y escribio tratados estoicos inspirados directamente en el. Gracian, Fray Luis de Leon, Saavedra Fajardo, Calderon y otros autores centrales del Siglo de Oro lo citaron y absorbieron. Menendez Pelayo califico el senequismo como la primera escuela filosofica de la Peninsula Iberica.",
     "conexion_siglo_oro": "Quevedo edito las obras completas de Seneca en 1612 con prologo que lo llama 'nuestro filosofo cordobes'. Escribio 'Nombre, origen, intento, recomendacion y descendencia de la doctrina estoica' (1635) y la 'Defensa de Epicuro' directamente inspiradas en Seneca. Ettinghausen documento unas cien citas de Seneca y Epicteto en Quevedo. Gracian, Fray Luis de Leon, Saavedra Fajardo, Calderon, Jorge Manrique, Fray Luis de Granada, Andres Fernandez de Andrada, Sanchez de las Brozas, Ribadeneira y Juan de Mariana reflejan la tradicion senequista. Las tragedias de Seneca influyeron en el teatro renacentista espanol.",
-    "innovacion_titulo": "Fundador de la etica estoica hispanica",
-    "resumen_bio": "Lucio Anneo Seneca, nacido en Corduba (Cordoba), fue filosofo estoico, dramaturgo, estadista y tutor del emperador Neron. Es el filosofo hispanorromano mas influyente de la historia. Su obra abarca tratados morales (Dialogos, Epistolas morales a Lucilio), tragedias (Medea, Fedra, Tiestes) y escritos sobre ciencias naturales (Cuestiones naturales). Su estoicismo practico, centrado en la aceptacion de la muerte, la brevedad de la vida y la sabiduria como fin de la existencia, fundo una tradicion filosofica hispanica que perduro hasta el Siglo de Oro y mas alla.",
-    "innovacion_texto": "Seneca transformo el estoicismo griego abstracto en una filosofia moral practica y accesible, creando un estilo epistolar y dialogico que influyo en toda la literatura moral occidental. Su vision de la filosofia como 'medicina del alma' y su enfasis en la dignidad ante la adversidad generaron el 'senequismo', una corriente que Menendez Pelayo considero la primera escuela filosofica de la Peninsula Iberica y que Angel Ganivet llamo la 'constitucion ideal' de Espana.",
+    "innovacion_titulo": "Fundador de la ética estoica hispánica",
+    "resumen_bio": "Lucio Anneo Séneca, nacido en Corduba (Córdoba), fue filósofo estoico, dramaturgo, estadista y tutor del emperador Nerón. Es el filósofo hispanorromano más influyente de la historia. Su obra abarca tratados morales (Diálogos, Epístolas morales a Lucilio), tragedias (Medea, Fedra, Tiestes) y escritos sobre ciencias naturales (Cuestiones naturales). Su estoicismo práctico, centrado en la aceptación de la muerte, la brevedad de la vida y la sabiduría como fin de la existencia, fundó una tradición filosófica hispánica que perduró hasta el Siglo de Oro y más allá.",
+    "innovacion_texto": "Séneca transformó el estoicismo griego abstracto en una filosofía moral práctica y accesible, creando un estilo epistolar y dialógico que influyó en toda la literatura moral occidental. Su visión de la filosofía como 'medicina del alma' y su énfasis en la dignidad ante la adversidad generaron el 'senequismo', una corriente que Menéndez Pelayo consideró la primera escuela filosófica de la Península Ibérica y que Ángel Ganivet llamó la 'constitución ideal' de España.",
     "innovacion_bullets": [
-      "Creo la epistola moral como genero filosofico (Epistolas morales a Lucilio)",
-      "Transformo la tragedia griega anadiendo introspeccion psicologica y retorica del horror",
-      "Fundo la tradicion del estoicismo practico que pervivio en Espana durante dieciseis siglos",
-      "Genero el concepto del 'filosofo popular' hispano (segun Maria Zambrano)",
-      "Su 'De brevitate vitae' inauguro la reflexion sobre el tiempo como tema central de la moral"
+      "Creó la epístola moral como género filosófico (Epístolas morales a Lucilio)",
+      "Transformó la tragedia griega añadiendo introspección psicológica y retórica del horror",
+      "Fundó la tradición del estoicismo práctico que pervivió en España durante dieciséis siglos",
+      "Generó el concepto del 'filósofo popular' hispano (según María Zambrano)",
+      "Su 'De brevitate vitae' inauguró la reflexión sobre el tiempo como tema central de la moral"
     ],
     "obras_detalladas": [
       {
@@ -9617,20 +9617,20 @@
     "nombre": "Marcial",
     "anos": "c.40-c.104 d.C.",
     "categoria": "Literatura",
-    "campo": "Poesia satirica y epigrama",
+    "campo": "Poesía satírica y epigrama",
     "tier": "anexo",
     "periodo_tipo": "precursor",
     "justificacion": "Creador del epigrama como genero literario, influyo directamente en la poesia satirica del Siglo de Oro. Quevedo tradujo e imito sus epigramas, y la tradicion epigramatica marcialista es un componente documentado de la satira barroca espanola.",
     "conexion_siglo_oro": "Quevedo tiene 'grandes afinidades' con Marcial segun Benito Sanchez Alonso (CVC/Cervantes). Quevedo imito directamente epigramas concretos: el soneto 'El pobre cuando da, pide mas que cuando pide' toma la idea del epigrama V,18; imito el I,34 y adapto el XII,102. Cito el epigrama X,21 en el prologo a Fray Luis de Leon para atacar la oscuridad culterana. Existen traducciones de Marcial atribuidas a Quevedo estudiadas academicamente. Ambos coinciden en satirizar avaros, parasitos, desdentados y calvos. Manuel Angel Candelas Colodron publico un estudio monografico sobre 'El epigrama de Marcial en la poesia de Quevedo' (Cervantes Virtual).",
-    "innovacion_titulo": "Creador del epigrama satirico moderno",
-    "resumen_bio": "Marco Valerio Marcial, nacido en Bilbilis (actual Calatayud, Aragon), fue el mayor epigramista de la literatura latina. Vivio en Roma durante treinta y cinco anos y regreso a Hispania al final de su vida. Sus quince libros de Epigramas (mas de 1.500 composiciones) constituyen un retrato vivido y mordaz de la sociedad romana, con un estilo de brevedad punzante y un remate ingenioso (la 'punta' o agudeza) que definio el genero para la posteridad.",
-    "innovacion_texto": "Marcial creo el epigrama como lo conocemos: breve, satirico y rematado con un giro ingenioso. Antes de el, el epigrama era una simple inscripcion; el lo convirtio en un arma literaria de observacion social. Su tecnica de la 'punta' final (el golpe de ingenio en el ultimo verso) fue adoptada por toda la tradicion satirica posterior, incluyendo la agudeza barroca espanola que teorizo Gracian.",
+    "innovacion_titulo": "Creador del epigrama satírico moderno",
+    "resumen_bio": "Marco Valerio Marcial, nacido en Bílbilis (actual Calatayud, Aragón), fue el mayor epigramista de la literatura latina. Vivió en Roma durante treinta y cinco años y regresó a Hispania al final de su vida. Sus quince libros de Epigramas (más de 1.500 composiciones) constituyen un retrato vivido y mordaz de la sociedad romana, con un estilo de brevedad punzante y un remate ingenioso (la 'punta' o agudeza) que definió el género para la posteridad.",
+    "innovacion_texto": "Marcial creó el epigrama como lo conocemos: breve, satírico y rematado con un giro ingenioso. Antes de él, el epigrama era una simple inscripción; él lo convirtió en un arma literaria de observación social. Su técnica de la 'punta' final (el golpe de ingenio en el último verso) fue adoptada por toda la tradición satírica posterior, incluyendo la agudeza barroca española que teorizó Gracián.",
     "innovacion_bullets": [
-      "Transformo el epigrama de inscripcion funeraria en genero literario satirico autonomo",
-      "Creo la tecnica de la 'punta' o cierre ingenioso que definio la agudeza barroca",
-      "Establecio el modelo del poeta como observador social critico de las costumbres",
-      "Su lema 'Hominem pagina nostra sapit' (nuestra pagina sabe a ser humano) fue citado por Quevedo",
-      "Genero un repertorio de tipos satiricos (el avaro, el parasito, el medico charlatan) que pervivio en el Siglo de Oro"
+      "Transformó el epigrama de inscripción funeraria en género literario satírico autónomo",
+      "Creó la técnica de la 'punta' o cierre ingenioso que definió la agudeza barroca",
+      "Estableció el modelo del poeta como observador social crítico de las costumbres",
+      "Su lema 'Hominem pagina nostra sapit' (nuestra página sabe a ser humano) fue citado por Quevedo",
+      "Generó un repertorio de tipos satíricos (el avaro, el parásito, el médico charlatán) que pervivió en el Siglo de Oro"
     ],
     "obras_detalladas": [
       {
@@ -9694,20 +9694,20 @@
     "nombre": "Quintiliano",
     "anos": "c.35-c.100 d.C.",
     "categoria": "Educacion",
-    "campo": "Retorica y pedagogia",
+    "campo": "Retórica y pedagogía",
     "tier": "anexo",
     "periodo_tipo": "precursor",
     "justificacion": "Su Institutio Oratoria fue el fundamento de la ensenanza retorica en las universidades espanolas del Renacimiento y el Siglo de Oro. Nebrija lo uso como fuente principal para su Arte Retorica (1515), y la oratoria sagrada del Siglo de Oro se construyo sobre sus principios.",
     "conexion_siglo_oro": "Nebrija uso la Institutio Oratoria como una de sus dos fuentes principales (junto a la Rhetorica ad Herennium) para componer El Arte Retorica (1515). Nebrija adopto de Quintiliano la definicion del orador como 'la persona de bien, experta en comunicacion' y lo consideraba, junto a Ciceron, una cima insuperable de la retorica. Juan Luis Vives tambien desarrollo ideas retoricas a partir de Quintiliano. Lopez Grigera estudio la influencia de Quintiliano en la seleccion estilistica del Renacimiento espanol. La oratoria sagrada del Siglo de Oro se baso en los principios quintilianeos, segun la Historia de la Oratoria Sagrada del Siglo de Oro (CVC).",
-    "innovacion_titulo": "Fundador de la pedagogia retorica occidental",
-    "resumen_bio": "Marco Fabio Quintiliano, nacido en Calagurris (actual Calahorra, La Rioja), fue el mayor pedagogo y retorico de Roma. Fue el primer profesor de retorica con sueldo publico, nombrado por el emperador Vespasiano. Su obra monumental, la Institutio Oratoria (en doce libros), es el tratado mas completo de la Antiguedad sobre educacion, retorica y formacion del orador. Su redescubrimiento completo en 1416 por Poggio Bracciolini fue uno de los eventos clave del humanismo renacentista.",
-    "innovacion_texto": "Quintiliano creo el primer sistema educativo integral de Occidente, desde la infancia hasta la formacion del orador completo. Su Institutio Oratoria no es solo un manual de retorica sino una filosofia de la educacion que abarca psicologia infantil, metodologia didactica, critica literaria y etica profesional. Su redescubrimiento en 1416 transformo la ensenanza en toda Europa y fue fundamento directo de la retorica espanola del Siglo de Oro a traves de Nebrija y Vives.",
+    "innovacion_titulo": "Fundador de la pedagogía retórica occidental",
+    "resumen_bio": "Marco Fabio Quintiliano, nacido en Calagurris (actual Calahorra, La Rioja), fue el mayor pedagogo y retórico de Roma. Fue el primer profesor de retórica con sueldo público, nombrado por el emperador Vespasiano. Su obra monumental, la Institutio Oratoria (en doce libros), es el tratado más completo de la Antigüedad sobre educación, retórica y formación del orador. Su redescubrimiento completo en 1416 por Poggio Bracciolini fue uno de los eventos clave del humanismo renacentista.",
+    "innovacion_texto": "Quintiliano creó el primer sistema educativo integral de Occidente, desde la infancia hasta la formación del orador completo. Su Institutio Oratoria no es solo un manual de retórica sino una filosofía de la educación que abarca psicología infantil, metodología didáctica, crítica literaria y ética profesional. Su redescubrimiento en 1416 transformó la enseñanza en toda Europa y fue fundamento directo de la retórica española del Siglo de Oro a través de Nebrija y Vives.",
     "innovacion_bullets": [
-      "Creo el primer sistema educativo completo de la Antiguedad (desde la infancia hasta el orador adulto)",
-      "Establecio que la educacion debe ser adaptada a la naturaleza individual del alumno",
+      "Creó el primer sistema educativo completo de la Antigüedad (desde la infancia hasta el orador adulto)",
+      "Estableció que la educación debe ser adaptada a la naturaleza individual del alumno",
       "Fue el primer profesor pagado por el Estado en la historia de Roma",
-      "Su Institutio Oratoria fue fuente directa de la retorica de Nebrija (1515)",
-      "Su critica literaria (Libro X) establecio el primer canon de autores clasicos para la formacion humanistica"
+      "Su Institutio Oratoria fue fuente directa de la retórica de Nebrija (1515)",
+      "Su crítica literaria (Libro X) estableció el primer canon de autores clásicos para la formación humanística"
     ],
     "obras_detalladas": [
       {
@@ -9765,20 +9765,20 @@
     "nombre": "Lucano",
     "anos": "39-65 d.C.",
     "categoria": "Literatura",
-    "campo": "Poesia epica",
+    "campo": "Poesía épica",
     "tier": "anexo",
     "periodo_tipo": "precursor",
     "justificacion": "Su Farsalia fue modelo directo para la epica del Siglo de Oro, especialmente para La Araucana de Ercilla. Fue citado e imitado en la Espana del XVI sin reparar en su ideologia antiimperial. Laso de Oropesa lo tradujo al castellano en 1541. Multiples estudios academicos documentan la relacion Lucano-Ercilla.",
     "conexion_siglo_oro": "Lucano fue citado e imitado extensamente en la Espana del siglo XVI 'sin que se reparara en su ideologia antiimperial'. La Farsalia fue traducida al castellano por Laso de Oropesa en 1541. Alonso de Ercilla uso a Lucano como modelo para La Araucana: existen estudios academicos dedicados a esta relacion, incluyendo Janik (1969) 'Ercilla, lector de Lucano', Davies (1979) sobre La Araucana 'en el espejo de Lucano', y Lerner (1994) 'Ercilla y Lucano'. Juan de Mena tambien uso a Lucano como fuente para la construccion epica. Se le comparo con Cortes en un verso del periodo: 'Que, si es Cesar Cortes, vos sois Lucano'.",
-    "innovacion_titulo": "Creador de la epica historica antiherojca",
-    "resumen_bio": "Marco Anneo Lucano, nacido en Corduba (Cordoba) y sobrino de Seneca, fue un prodigioso poeta epico que participo en la conjura de Pison contra Neron y fue obligado a suicidarse a los 25 anos. Su obra maestra, la Farsalia (De bello civili), narra la guerra civil entre Cesar y Pompeyo. Es la unica epica latina que prescinde de la intervencion divina y trata la historia contemporanea como materia poetica, lo que la convirtio en modelo para la epica historica del Siglo de Oro.",
-    "innovacion_texto": "Lucano rompio con la tradicion epica de Virgilio al eliminar la maquinaria divina y tratar la historia real como materia epica. Su Farsalia es la primera gran epica que presenta la guerra civil sin heroes nitidos, con una vision antiimperial y pesimista que anticipaba la complejidad moral de las epicas sobre la conquista de America. Este modelo de epica historica sin dioses y con ambiguedad moral fue el que adopto Ercilla para La Araucana.",
+    "innovacion_titulo": "Creador de la épica histórica antiheroica",
+    "resumen_bio": "Marco Anneo Lucano, nacido en Corduba (Córdoba) y sobrino de Séneca, fue un prodigioso poeta épico que participó en la conjura de Pisón contra Nerón y fue obligado a suicidarse a los 25 años. Su obra maestra, la Farsalia (De bello civili), narra la guerra civil entre César y Pompeyo. Es la única épica latina que prescinde de la intervención divina y trata la historia contemporánea como materia poética, lo que la convirtió en modelo para la épica histórica del Siglo de Oro.",
+    "innovacion_texto": "Lucano rompió con la tradición épica de Virgilio al eliminar la maquinaria divina y tratar la historia real como materia épica. Su Farsalia es la primera gran épica que presenta la guerra civil sin héroes nítidos, con una visión antiimperial y pesimista que anticipaba la complejidad moral de las épicas sobre la conquista de América. Este modelo de épica histórica sin dioses y con ambigüedad moral fue el que adoptó Ercilla para La Araucana.",
     "innovacion_bullets": [
-      "Primera epica latina que prescinde de la intervencion de los dioses",
-      "Creo el modelo de epica historica basada en hechos contemporaneos",
-      "Introdujo la ambiguedad moral en la epica (sin heroes claros ni villanos puros)",
-      "Su vision antiimperial fue paradojicamente adoptada por los epicos del imperio espanol",
-      "Modelo directo de La Araucana de Ercilla, la mayor epica del Siglo de Oro"
+      "Primera épica latina que prescinde de la intervención de los dioses",
+      "Creó el modelo de épica histórica basada en hechos contemporáneos",
+      "Introdujo la ambigüedad moral en la épica (sin héroes claros ni villanos puros)",
+      "Su visión antiimperial fue paradójicamente adoptada por los épicos del imperio español",
+      "Modelo directo de La Araucana de Ercilla, la mayor épica del Siglo de Oro"
     ],
     "obras_detalladas": [
       {
@@ -9822,20 +9822,20 @@
     "nombre": "Columela",
     "anos": "4-c.70 d.C.",
     "categoria": "Ciencia",
-    "campo": "Agronomia y ciencias naturales",
+    "campo": "Agronomía y ciencias naturales",
     "tier": "anexo",
     "periodo_tipo": "precursor",
     "justificacion": "Su De re rustica fue la fuente principal de Gabriel Alonso de Herrera para la Obra de Agricultura (1513), primer tratado de agricultura en lengua vernacular de Europa. Herrera cito a Columela unas 517 veces y lo presento como espanol, creando una conexion identitaria con la tradicion agronomica hispanica.",
     "conexion_siglo_oro": "Gabriel Alonso de Herrera cito a Columela unas 517 veces en su Obra de Agricultura (1513), el primer tratado de agricultura en lengua vernacular de Europa renacentista. Herrera uso a Columela como marco conceptual para comprender el mundo natural, adopto su prologo (incluido el ejemplo de Cincinato) y le corrigio en temas como el yugo de bueyes y los efectos de los garbanzos en el suelo. Herrera presento a Columela como espanol que escribia bajo Roma, no simplemente como romano. La obra de Herrera fue reeditada multiples veces (1513, 1528, 1539) a lo largo del Siglo de Oro.",
-    "innovacion_titulo": "Padre de la agronomia sistematica",
-    "resumen_bio": "Lucio Junio Moderato Columela, nacido en Gades (actual Cadiz), fue el mas importante agronomista de la Antiguedad. Sirvio como tribuno militar en Siria y se retiro a la vida rural en Italia. Su obra De re rustica, en doce libros, es el tratado mas completo de la Antiguedad sobre agricultura, ganaderia, apicultura y arboricultura, escrito con rigor cientifico y experiencia practica directa.",
-    "innovacion_texto": "Columela creo la primera agronomia sistematica y experimental de la historia. A diferencia de otros autores clasicos que escribieron sobre agricultura por tradicion literaria, Columela baso su obra en la observacion directa y la experimentacion. Su De re rustica incluye el primer tratado de horticultura en verso (Libro X, complementando a Virgilio) y abarca desde la seleccion de terrenos hasta la apicultura y la veterinaria. Su redescubrimiento en 1417 contribuyo al renacimiento de la ciencia agricola europea.",
+    "innovacion_titulo": "Padre de la agronomía sistemática",
+    "resumen_bio": "Lucio Junio Moderato Columela, nacido en Gades (actual Cádiz), fue el más importante agrónomo de la Antigüedad. Sirvió como tribuno militar en Siria y se retiró a la vida rural en Italia. Su obra De re rustica, en doce libros, es el tratado más completo de la Antigüedad sobre agricultura, ganadería, apicultura y arboricultura, escrito con rigor científico y experiencia práctica directa.",
+    "innovacion_texto": "Columela creó la primera agronomía sistemática y experimental de la historia. A diferencia de otros autores clásicos que escribieron sobre agricultura por tradición literaria, Columela basó su obra en la observación directa y la experimentación. Su De re rustica incluye el primer tratado de horticultura en verso (Libro X, complementando a Virgilio) y abarca desde la selección de terrenos hasta la apicultura y la veterinaria. Su redescubrimiento en 1417 contribuyó al renacimiento de la ciencia agrícola europea.",
     "innovacion_bullets": [
-      "Creo la primera agronomia basada en observacion y experimentacion sistematica",
-      "Autor del tratado agricola mas completo de la Antiguedad (12 libros)",
-      "Fuente principal (517 citas) de la Obra de Agricultura de Herrera (1513), primer manual agricola vernacular de Europa",
-      "Incluyo el primer tratado de horticultura en verso latino (Libro X)",
-      "Precursor de la identidad cientifica hispanica: Herrera lo reivindico como espanol"
+      "Creó la primera agronomía basada en observación y experimentación sistemática",
+      "Autor del tratado agrícola más completo de la Antigüedad (12 libros)",
+      "Fuente principal (517 citas) de la Obra de Agricultura de Herrera (1513), primer manual agrícola vernacular de Europa",
+      "Incluyó el primer tratado de horticultura en verso latino (Libro X)",
+      "Precursor de la identidad científica hispánica: Herrera lo reivindicó como español"
     ],
     "obras_detalladas": [
       {
