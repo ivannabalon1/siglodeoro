@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Qué tengo cerca? — La Leyenda Negra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --negro:#0A0A0A;--rojo:#AA151B;--rojo-texto:#E74047;--gualda:#F1BF00;--marfil:#F0E6D0;
-  --cuero:#6B5D4D;--superficie:#12100C;--borde:rgba(170,21,27,0.15);
-  --ultramar:#1A3048;--rojo-hover:#C4252F;
+  --negro:#FFFFFF;--rojo:#0A5FD1;--rojo-texto:#0A5FD1;--gualda:#0A5FD1;--marfil:#1D1D1F;
+  --cuero:#6E6E73;--superficie:#F5F5F7;--borde:#D2D2D7;
+  --ultramar:#0A5FD1;--rojo-hover:#084FB0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-.flag-bar{height:4px;background:linear-gradient(180deg,#AA151B 33%,#F1BF00 33% 66%,#AA151B 66%)}
+.flag-bar{height:1px;background:var(--borde)}
 
 .site-nav{background:var(--negro);border-bottom:1px solid var(--borde);padding:.5rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:100}
-.site-nav .brand{font-family:'DM Serif Display',serif;color:var(--marfil);font-size:1.1rem;font-weight:400;text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:.5rem}
+.site-nav .brand{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--marfil);font-size:1.1rem;font-weight:400;text-decoration:none;margin-right:auto;display:flex;align-items:baseline;gap:.5rem}
 .site-nav .brand-date{font-family:Inter,sans-serif;font-size:.6rem;color:var(--rojo-texto);font-weight:700;letter-spacing:.15em}
 .negra{text-decoration:line-through;text-decoration-color:var(--rojo);text-decoration-thickness:3px}
 .site-nav a{color:var(--cuero);text-decoration:none;font-size:.82rem;padding:.35rem .7rem;transition:all .15s}
@@ -26,6 +26,7 @@ body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;-w
 .nav-toggle{display:none;background:none;border:1px solid var(--borde);color:var(--marfil);width:40px;height:40px;font-size:1.2rem;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .15s}
 .nav-toggle:hover{border-color:var(--rojo);color:var(--gualda)}
 .nav-links{display:contents}
+@media (max-width:768px){header h1{font-size:1.8rem}}
 @media (max-width:480px){
   .flag-bar{display:none}
   .nav-toggle{display:flex}
@@ -38,7 +39,7 @@ body{background:var(--negro);color:var(--marfil);font-family:Inter,sans-serif;-w
 }
 
 header{padding:2.4rem 1.5rem 1.6rem;text-align:center;border-bottom:1px solid var(--borde)}
-header h1{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;color:var(--marfil);margin-bottom:.4rem}
+header h1{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:2.2rem;font-weight:400;color:var(--marfil);margin-bottom:.4rem}
 .motto{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:.3rem 0 .8rem}
 .motto::before,.motto::after{content:'';flex:0 0 40px;height:1px;background:linear-gradient(90deg,transparent,var(--rojo))}
 .motto::after{background:linear-gradient(90deg,var(--rojo),transparent)}
@@ -48,7 +49,7 @@ header h1{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;
 .locate-wrap{max-width:640px;margin:0 auto;padding:2rem 1.5rem;text-align:center}
 #locateBtn{
   background:linear-gradient(135deg,var(--rojo),var(--rojo-hover));color:var(--marfil);border:none;
-  font-family:'DM Serif Display',serif;font-size:1.15rem;padding:1rem 2.4rem;cursor:pointer;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:1.15rem;padding:1rem 2.4rem;cursor:pointer;
   box-shadow:0 8px 24px rgba(170,21,27,.35);transition:transform .15s, box-shadow .15s;
   letter-spacing:.02em;
 }
@@ -61,7 +62,7 @@ header h1{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;
 .filters{max-width:1100px;margin:0 auto;padding:0 1.5rem 1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:center}
 .filters button{
   background:var(--superficie);border:1px solid var(--borde);color:var(--cuero);
-  font-family:Inter,sans-serif;font-size:.78rem;padding:.45rem 1rem;cursor:pointer;border-radius:999px;
+  font-family:Inter,sans-serif;font-size:.75rem;padding:.45rem 1rem;cursor:pointer;border-radius:999px;
   transition:all .15s;letter-spacing:.02em;
 }
 .filters button.active{background:var(--gualda);color:var(--negro);border-color:var(--gualda);font-weight:600}
@@ -80,17 +81,17 @@ header h1{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
 .card-icon{font-size:1.4rem;line-height:1}
 .card-dist{
-  font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gualda);white-space:nowrap;text-align:right;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:1.3rem;color:var(--gualda);white-space:nowrap;text-align:right;
 }
-.card-dist small{display:block;font-family:Inter,sans-serif;font-size:.62rem;color:var(--cuero);font-weight:400;letter-spacing:.05em}
-.card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;color:var(--marfil);line-height:1.25}
+.card-dist small{display:block;font-family:Inter,sans-serif;font-size:.6rem;color:var(--cuero);font-weight:400;letter-spacing:.05em}
+.card h3{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:1.15rem;font-weight:400;color:var(--marfil);line-height:1.25}
 .card .meta{font-size:.72rem;color:var(--cuero);letter-spacing:.03em;text-transform:uppercase}
 .card .desc{font-size:.82rem;color:var(--marfil);opacity:.85;line-height:1.5}
-.card .obras-list{font-size:.78rem;color:var(--cuero);line-height:1.6;max-height:5.6em;overflow:hidden}
+.card .obras-list{font-size:.75rem;color:var(--cuero);line-height:1.6;max-height:5.6em;overflow:hidden}
 .card .obras-list b{color:var(--marfil);font-weight:500}
 .card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.4rem}
 .card-actions a{
-  flex:1;text-align:center;font-size:.76rem;padding:.5rem .6rem;text-decoration:none;
+  flex:1;text-align:center;font-size:.75rem;padding:.5rem .6rem;text-decoration:none;
   border:1px solid var(--borde);color:var(--marfil);transition:all .15s;letter-spacing:.02em;
 }
 .card-actions a.primary{background:var(--rojo);border-color:var(--rojo)}

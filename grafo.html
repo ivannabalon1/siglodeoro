@@ -6,31 +6,31 @@
 <title>Grafo de Influencias — La Leyenda Negra</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0a1a;color:#e0e0e0;overflow:hidden}
-#controls{position:fixed;top:12px;left:12px;z-index:10;background:rgba(20,20,40,0.9);padding:12px;border-radius:0;font-size:13px;max-width:220px}
-#controls h2{font-size:15px;color:#F1BF00;margin-bottom:8px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#FFFFFF;color:#1D1D1F;overflow:hidden}
+#controls{position:fixed;top:12px;left:12px;z-index:10;background:rgba(245,245,247,0.92);padding:12px;border-radius:10px;font-size:13px;max-width:220px}
+#controls h2{font-size:15px;color:#0A5FD1;margin-bottom:8px}
 #controls label{display:block;margin:3px 0;cursor:pointer}
 #controls input[type=checkbox]{margin-right:5px}
-#info{position:fixed;bottom:12px;left:12px;z-index:10;background:rgba(20,20,40,0.95);padding:14px;border-radius:0;font-size:13px;max-width:350px;display:none;border:1px solid #F1BF00}
-#info h3{color:#F1BF00;margin-bottom:6px}
-#info .campo{color:#888;font-size:11px;margin-bottom:6px}
-#info .innov{color:#ccc;font-size:12px;line-height:1.4}
+#info{position:fixed;bottom:12px;left:12px;z-index:10;background:rgba(255,255,255,0.97);padding:14px;border-radius:10px;font-size:13px;max-width:350px;display:none;border:1px solid #D2D2D7}
+#info h3{color:#0A5FD1;margin-bottom:6px}
+#info .campo{color:#6E6E73;font-size:11px;margin-bottom:6px}
+#info .innov{color:#1D1D1F;font-size:12px;line-height:1.4}
 canvas{display:block}
 .legend{margin-top:10px;font-size:11px}
 .legend-item{display:flex;align-items:center;gap:5px;margin:2px 0}
 .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 
-.flag-bar{height:4px;background:linear-gradient(180deg,#AA151B 33%,#F1BF00 33% 66%,#AA151B 66%)}
-.site-nav{background:rgba(10,10,10,.95);border-bottom:1px solid rgba(170,21,27,0.15);padding:.5rem 1.5rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:200}
+.flag-bar{height:1px;background:var(--borde,#D2D2D7)}
+.site-nav{background:rgba(255,255,255,.94);border-bottom:1px solid #D2D2D7;padding:.5rem 60px .5rem 1.5rem;display:none;align-items:center;gap:1rem;flex-wrap:wrap;position:fixed;top:0;left:0;right:0;z-index:200}
 .site-nav.show{display:flex}
-.site-nav .brand{font-family:'DM Serif Display',serif;color:#F0E6D0;font-size:1.1rem;font-weight:400;text-decoration:none;margin-right:auto}
-.site-nav .brand-date{font-family:Inter,sans-serif;font-size:.6rem;color:#E74047;font-weight:700;letter-spacing:.15em;margin-left:.5rem}
-  .negra{text-decoration:line-through;text-decoration-color:#AA151B;text-decoration-thickness:3px}
-.site-nav a{color:#6B5D4D;text-decoration:none;font-size:.82rem;padding:.35rem .7rem;transition:all .15s}
-.site-nav a:hover{color:#F0E6D0}
-.site-nav a.active{color:#F1BF00}
-.nav-toggle{position:fixed;top:10px;right:12px;z-index:201;background:rgba(10,10,10,.85);border:1px solid rgba(170,21,27,0.3);color:#F0E6D0;width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.nav-toggle:hover{border-color:#F1BF00;color:#F1BF00}
+.site-nav .brand{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#1D1D1F;font-size:1.1rem;font-weight:400;text-decoration:none;margin-right:auto}
+.site-nav .brand-date{font-family:Inter,sans-serif;font-size:.6rem;color:#0A5FD1;font-weight:700;letter-spacing:.15em;margin-left:.5rem}
+  .negra{text-decoration:line-through;text-decoration-color:#0A5FD1;text-decoration-thickness:3px}
+.site-nav a{color:#6E6E73;text-decoration:none;font-size:.82rem;padding:.35rem .7rem;transition:all .15s}
+.site-nav a:hover{color:#1D1D1F}
+.site-nav a.active{color:#0A5FD1}
+.nav-toggle{position:fixed;top:10px;right:12px;z-index:201;background:rgba(255,255,255,.92);border:1px solid #D2D2D7;color:#1D1D1F;width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-toggle:hover{border-color:#0A5FD1;color:#0A5FD1}
 @media(max-width:600px){
   .flag-bar{display:none}
   #controls{max-width:180px;padding:8px;font-size:11px;top:auto;bottom:12px}
@@ -176,7 +176,7 @@ DATA.forEach(a => {
 Object.entries(EXTERNALS).forEach(([id,ext]) => {
   nodes[id] = {id, nombre:ext.nombre, categoria:'Ilustración', tier:'ext', by:1700,
     x:W*0.85+Math.random()*W*0.1, y:Math.random()*H*0.8+H*0.1,
-    vx:0, vy:0, r:9, color:'#ffd700'};
+    vx:0, vy:0, r:9, color:'#0A5FD1'};
 });
 
 // Valid edges only
@@ -201,7 +201,7 @@ const legendDiv = document.getElementById('legend');
   
   const li = document.createElement('div');li.className='legend-item';
   const dot = document.createElement('div');dot.className='legend-dot';
-  dot.style.background=cat==='Ilustración'?'#ffd700':(CAT_COLORS[cat]||'#999');
+  dot.style.background=cat==='Ilustración'?'#0A5FD1':(CAT_COLORS[cat]||'#999');
   li.appendChild(dot);li.appendChild(document.createTextNode(cat));
   legendDiv.appendChild(li);
 });
@@ -298,7 +298,7 @@ function draw(){
     ctx.fillStyle=n.color;ctx.globalAlpha=isHover?1:0.85;ctx.fill();
     ctx.globalAlpha=1;
     if(n.tier===1||n.tier==='ext'||isHover){
-      ctx.strokeStyle=n.tier==='ext'?'#ffd700':'#fff';ctx.lineWidth=isHover?2:1;ctx.stroke();
+      ctx.strokeStyle=n.tier==='ext'?'#0A5FD1':'#fff';ctx.lineWidth=isHover?2:1;ctx.stroke();
     }
     // Label
     if(n.tier===1||n.tier==='ext'||isHover){

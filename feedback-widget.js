@@ -6,38 +6,41 @@ const SUPABASE_KEY = 'sb_publishable_OfyHIhuyFyLJgLn6F9ns-w_51hM5ufI';
 
 const style = document.createElement('style');
 style.textContent = `
-#ctx-fb-tooltip{display:none;position:fixed;z-index:10000;background:#AA151B;color:#F0E6D0;font-family:Inter,sans-serif;font-size:.78rem;padding:6px 14px;cursor:pointer;white-space:nowrap;border:1px solid rgba(241,191,0,.3);transition:opacity .15s}
-#ctx-fb-tooltip:hover{background:#cc1a22}
+#ctx-fb-tooltip{display:none;position:fixed;z-index:10000;background:#0A5FD1;color:#FFFFFF;font-family:Inter,sans-serif;font-size:.78rem;padding:6px 14px;cursor:pointer;white-space:nowrap;border:1px solid rgba(255,255,255,.25);transition:opacity .15s}
+#ctx-fb-tooltip:hover{background:#084FB0}
 #ctx-fb-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:10001;align-items:center;justify-content:center;padding:1rem}
 #ctx-fb-overlay.open{display:flex}
-#ctx-fb-dialog{background:#12100C;border:1px solid rgba(170,21,27,0.3);width:100%;max-width:480px;padding:0;font-family:Inter,sans-serif}
-.ctx-fb-head{padding:12px 16px;border-bottom:1px solid rgba(170,21,27,0.15);display:flex;justify-content:space-between;align-items:center}
-.ctx-fb-head h3{font-family:'DM Serif Display',serif;font-size:1rem;color:#F0E6D0;margin:0;font-weight:400}
-.ctx-fb-close{background:none;border:1px solid rgba(170,21,27,0.2);color:#6B5D4D;width:36px;height:36px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ctx-fb-close:hover{color:#F0E6D0;border-color:#AA151B}
+#ctx-fb-dialog{background:#FFFFFF;border:1px solid #D2D2D7;width:100%;max-width:480px;padding:0;font-family:Inter,sans-serif}
+.ctx-fb-head{padding:12px 16px;border-bottom:1px solid #D2D2D7;display:flex;justify-content:space-between;align-items:center}
+.ctx-fb-head h3{font-family:Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:1rem;color:#1D1D1F;margin:0;font-weight:600}
+.ctx-fb-close{background:none;border:1px solid #D2D2D7;color:#6E6E73;width:36px;height:36px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ctx-fb-close:hover{color:#1D1D1F;border-color:#0A5FD1}
 .ctx-fb-body{padding:16px}
-.ctx-fb-path{font-size:.7rem;color:#6B5D4D;margin-bottom:8px;line-height:1.4;word-break:break-all}
-.ctx-fb-selected{font-size:.82rem;color:#F1BF00;font-style:italic;padding:8px 12px;border-left:2px solid #F1BF00;margin-bottom:12px;max-height:80px;overflow:hidden}
-.ctx-fb-textarea{width:100%;height:70px;background:#0A0A0A;border:1px solid rgba(170,21,27,0.2);color:#F0E6D0;font-family:Inter,sans-serif;font-size:.85rem;padding:8px;resize:vertical}
-.ctx-fb-textarea:focus{outline:none;border-color:#AA151B}
-.ctx-fb-send{background:#AA151B;border:none;color:#F0E6D0;font-family:Inter,sans-serif;font-size:.85rem;font-weight:600;padding:10px 16px;cursor:pointer;margin-top:8px;width:100%;min-height:44px}
-.ctx-fb-send:hover{background:#cc1a22}
+.ctx-fb-path{font-size:.7rem;color:#6E6E73;margin-bottom:8px;line-height:1.4;word-break:break-all}
+.ctx-fb-selected{font-size:.82rem;color:#0A5FD1;font-style:italic;padding:8px 12px;border-left:2px solid #0A5FD1;margin-bottom:12px;max-height:80px;overflow:hidden}
+.ctx-fb-textarea{width:100%;height:70px;background:#F5F5F7;border:1px solid #D2D2D7;color:#1D1D1F;font-family:Inter,sans-serif;font-size:.85rem;padding:8px;resize:vertical}
+.ctx-fb-textarea:focus{outline:none;border-color:#0A5FD1}
+.ctx-fb-send{background:#0A5FD1;border:none;color:#FFFFFF;font-family:Inter,sans-serif;font-size:.85rem;font-weight:600;padding:10px 16px;cursor:pointer;margin-top:8px;width:100%;min-height:44px}
+.ctx-fb-send:hover{background:#084FB0}
 .ctx-fb-send:disabled{opacity:.5;cursor:not-allowed}
 .ctx-fb-thanks{text-align:center;padding:16px 0}
-.ctx-fb-thanks .check{color:#F1BF00;font-size:2rem}
-.ctx-fb-thanks p{color:#F0E6D0;font-size:.9rem;margin:8px 0}
+.ctx-fb-thanks .check{color:#0A5FD1;font-size:2rem}
+.ctx-fb-thanks p{color:#1D1D1F;font-size:.9rem;margin:8px 0}
 .ctx-fb-email-row{display:flex;gap:6px;margin-top:10px}
-.ctx-fb-email-row input{flex:1;background:#0A0A0A;border:1px solid rgba(170,21,27,0.2);color:#F0E6D0;font-family:Inter,sans-serif;font-size:.82rem;padding:8px}
-.ctx-fb-email-row input:focus{outline:none;border-color:#AA151B}
-.ctx-fb-email-row button{background:#6B5D4D;border:none;color:#F0E6D0;font-size:.78rem;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:44px}
-.ctx-fb-email-row button:hover{background:#AA151B}
-.ctx-fb-skip{background:none;border:none;color:#6B5D4D;font-size:.75rem;cursor:pointer;margin-top:8px;text-decoration:underline}
-.ctx-fb-skip:hover{color:#F0E6D0}
-.ctx-fb-hint{font-size:.68rem;color:#6B5D4D;text-align:center;margin-top:6px}
+.ctx-fb-email-row input{flex:1;background:#F5F5F7;border:1px solid #D2D2D7;color:#1D1D1F;font-family:Inter,sans-serif;font-size:.82rem;padding:8px}
+.ctx-fb-email-row input:focus{outline:none;border-color:#0A5FD1}
+.ctx-fb-email-row button{background:#F5F5F7;border:1px solid #D2D2D7;color:#1D1D1F;font-size:.78rem;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:44px}
+.ctx-fb-email-row button:hover{background:#0A5FD1;color:#FFFFFF}
+.ctx-fb-skip{background:none;border:none;color:#6E6E73;font-size:.75rem;cursor:pointer;margin-top:8px;text-decoration:underline}
+.ctx-fb-skip:hover{color:#1D1D1F}
+.ctx-fb-hint{font-size:.68rem;color:#6E6E73;text-align:center;margin-top:6px}
 /* Floating button for general feedback */
-#ctx-fb-btn{position:fixed;bottom:20px;right:20px;z-index:9000;width:48px;height:48px;background:#AA151B;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-#ctx-fb-btn:hover{background:#cc1a22}
-#ctx-fb-btn svg{width:24px;height:24px;fill:#F0E6D0}
+#ctx-fb-btn{position:fixed;bottom:20px;right:20px;z-index:9000;height:48px;padding:0 18px 0 14px;background:#0A5FD1;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,transform .2s;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#ctx-fb-btn:hover{background:#084FB0;transform:translateY(-1px)}
+#ctx-fb-btn svg{width:22px;height:22px;fill:#FFFFFF;flex-shrink:0}
+#ctx-fb-btn span{color:#FFFFFF;font-family:Inter,sans-serif;font-size:.82rem;font-weight:600;white-space:nowrap}
+@media(max-width:480px){#ctx-fb-btn span{display:none}#ctx-fb-btn{padding:0;width:48px;height:48px;justify-content:center;border-radius:50%}}
+#ctx-fb-tooltip{font-weight:600;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 `;
 document.head.appendChild(style);
 
@@ -163,7 +166,7 @@ async function submitFeedback() {
           <div class="check">✓</div>
           <p>¡Gracias por tu comentario!</p>
         </div>
-        <div style="font-size:.78rem;color:#6B5D4D;text-align:center;line-height:1.5">Si quieres que te informemos, déjanos tu email:</div>
+        <div style="font-size:.78rem;color:#6E6E73;text-align:center;line-height:1.5">Si quieres que te informemos, déjanos tu email:</div>
         <div class="ctx-fb-email-row">
           <input type="email" id="ctx-fb-email" placeholder="tu@email.com">
           <button id="ctx-fb-email-send">Enviar</button>
@@ -199,45 +202,66 @@ async function submitEmail() {
   } catch(e) {}
 }
 
-// Listen for text selection
-document.addEventListener('mouseup', (e) => {
-  const sel = window.getSelection();
+function placeTooltipForSelection(sel) {
   const text = sel.toString().trim();
   if (text.length > 2 && text.length < 1000) {
-    // Position tooltip near selection
     const range = sel.getRangeAt(0);
     const rect = range.getBoundingClientRect();
-    tooltip.style.left = Math.min(rect.left, window.innerWidth - 200) + 'px';
-    tooltip.style.top = (rect.bottom + 6) + 'px';
+    if (!rect.width && !rect.height) return false;
+    const left = Math.min(Math.max(rect.left, 8), window.innerWidth - 200);
+    const top = Math.min(rect.bottom + 6, window.innerHeight - 50);
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
     tooltip.style.display = 'block';
     tooltip.onclick = () => {
-      const path = getContextPath(range.startContainer.parentElement);
+      const path = getContextPath(range.startContainer.parentElement || range.startContainer);
       tooltip.style.display = 'none';
       showDialog(text, path);
       sel.removeAllRanges();
     };
-  } else {
-    tooltip.style.display = 'none';
+    return true;
   }
-});
+  return false;
+}
 
-// Touch support for selection
-document.addEventListener('selectionchange', () => {
+// Desktop: mouse selection
+document.addEventListener('mouseup', (e) => {
+  if (e.target === tooltip) return;
   const sel = window.getSelection();
-  const text = sel.toString().trim();
-  if (text.length < 3) tooltip.style.display = 'none';
+  if (!placeTooltipForSelection(sel)) tooltip.style.display = 'none';
 });
 
-// Hide tooltip on scroll/click elsewhere
+// Mobile/touch: selection via long-press doesn't fire mouseup reliably,
+// so react to selectionchange (debounced) and touchend as a fallback.
+let selDebounce = null;
+document.addEventListener('selectionchange', () => {
+  clearTimeout(selDebounce);
+  selDebounce = setTimeout(() => {
+    const sel = window.getSelection();
+    const text = sel.toString().trim();
+    if (text.length < 3) { tooltip.style.display = 'none'; return; }
+    placeTooltipForSelection(sel);
+  }, 250);
+});
+document.addEventListener('touchend', (e) => {
+  if (e.target === tooltip) return;
+  setTimeout(() => {
+    const sel = window.getSelection();
+    if (!placeTooltipForSelection(sel)) tooltip.style.display = 'none';
+  }, 150);
+});
+
+// Hide tooltip on scroll/click elsewhere (but not on the tooltip itself)
 document.addEventListener('mousedown', (e) => {
   if (e.target !== tooltip) tooltip.style.display = 'none';
 });
+window.addEventListener('scroll', () => { tooltip.style.display = 'none'; }, {passive:true});
 
-// Floating button for general (non-selection) feedback
+// Floating button for general (non-selection) feedback — always visible, clearly labeled
 const btn = document.createElement('button');
 btn.id = 'ctx-fb-btn';
 btn.title = 'Dejar un comentario';
-btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>';
+btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg><span>Comentar</span>';
 btn.addEventListener('click', () => {
   const page = document.title.split('—')[0]?.trim() || 'Página';
   showDialog('', page);
