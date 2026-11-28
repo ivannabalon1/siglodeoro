@@ -751,6 +751,62 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     line-height: 1.5;
     flex: 1;
 }
+
+/* Preview: estilo inspirado en las cards de Apple TV (ejemplo, solo card 01) */
+.slider-card--tv {
+    flex: 0 0 280px;
+    aspect-ratio: 16/10;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, var(--gualda), #083a82 85%);
+    justify-content: flex-end;
+    gap: 0;
+}
+.slider-card--tv:hover { transform: none; }
+.slider-card--tv .sc-icon {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    opacity: .3;
+}
+.slider-card--tv .sc-icon img {
+    width: 60%;
+    height: 60%;
+    filter: brightness(0) invert(1);
+}
+.slider-card--tv .sc-num { display: none; }
+.slider-card--tv .sc-campo {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    background: rgba(255,255,255,.2);
+    color: #FFFFFF;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin: 14px 0 0 14px;
+    font-size: .6rem;
+    letter-spacing: .05em;
+}
+.slider-card--tv .sc-title {
+    position: relative;
+    z-index: 2;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    padding: 20px 14px 16px;
+    margin-top: auto;
+    background: linear-gradient(to top, rgba(0,0,0,.6), transparent 75%);
+}
+.slider-card--tv .sc-summary { display: none; }
+@media (max-width: 480px) {
+    .slider-card--tv { flex: 0 0 220px; }
+}
 @media (max-width: 480px) {
     .slider-card { flex: 0 0 160px; min-height: 186px; padding: .8rem .7rem; gap: .3rem; }
     .sc-icon { font-size: 1.3rem; }
@@ -857,7 +913,7 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
   </div>
 </div>
 <div class="slider-track" id="slider-track">
-<div class="slider-card" data-inn="01" data-family="derecho" onclick="openInnDialog('01')">
+<div class="slider-card slider-card--tv" data-inn="01" data-family="derecho" onclick="openInnDialog('01')">
   <div class="sc-icon"><img src="assets/icons/card-01.png" alt="" loading="lazy"></div>
   <div class="sc-num">01</div>
   <div class="sc-title">Derecho Internacional Moderno</div>
