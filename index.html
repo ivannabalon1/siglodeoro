@@ -175,6 +175,40 @@ body { background: var(--negro); color: var(--marfil); font-family: Inter, sans-
     z-index: 1;
 }
 .inn-dialog-close:hover { border-color: var(--rojo); color: var(--gualda); }
+.inn-dialog-prev, .inn-dialog-next {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    color: var(--marfil);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    transition: all .15s;
+}
+.inn-dialog-prev:hover, .inn-dialog-next:hover { border-color: var(--rojo); color: var(--gualda); }
+.inn-dialog-prev { left: 1.5rem; }
+.inn-dialog-next { right: 1.5rem; }
+@media (max-width:600px) {
+    .inn-dialog-prev, .inn-dialog-next {
+        top: auto;
+        bottom: 5.5rem;
+        transform: none;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    .inn-dialog-prev { left: 1rem; }
+    .inn-dialog-next { right: 1rem; }
+}
 .inn-dialog-nav {
     display: flex;
     justify-content: center;
@@ -2051,7 +2085,10 @@ function openInnDialog(id){
         document.body.appendChild(overlay);
     }
     const iconNum = normId.padStart(2,'0');
-    overlay.innerHTML = '<div class="inn-dialog"><button class="inn-dialog-close" onclick="document.getElementById(\'inn-dialog-overlay\').close()">&#x2715;</button><div class="inn-dialog-icon"><img src="assets/icons/card-' + iconNum + '.png" alt=""></div>' + article.innerHTML + '</div>';
+    const n = parseInt(normId, 10);
+    const prevId = n === 1 ? 30 : n - 1;
+    const nextId = n === 30 ? 1 : n + 1;
+    overlay.innerHTML = '<div class="inn-dialog"><button class="inn-dialog-close" onclick="document.getElementById(\'inn-dialog-overlay\').close()">&#x2715;</button><div class="inn-dialog-icon"><img src="assets/icons/card-' + iconNum + '.png" alt=""></div>' + article.innerHTML + '</div><button class="inn-dialog-prev" onclick="openInnDialog(' + prevId + ')" aria-label="Innovación anterior">&#x2039;</button><button class="inn-dialog-next" onclick="openInnDialog(' + nextId + ')" aria-label="Innovación siguiente">&#x203A;</button>';
     overlay.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     overlay.showModal();
