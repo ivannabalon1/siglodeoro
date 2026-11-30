@@ -65,7 +65,7 @@
         "titulo": "Novelas ejemplares",
         "anio": "1613",
         "edicion": "primera edición",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Biblioteca Nacional de España (vía Google Arts & Culture)",
         "enlace_digital": "https://artsandculture.google.com/asset/novelas-ejemplares-trans-exemplary-novels-biblioteca-nacional-de-espa%C3%B1a-miguel-de-cervantes-saavedra/cQFaGLMpJT1B5Q",
         "tipo_enlace": "facsimil_primera_edicion",
         "primera_edicion": {
@@ -292,7 +292,7 @@
         "titulo": "Historia de la vida del Buscón",
         "anio": "escrito c.1604, publicado 1626",
         "edicion": "primera edición impresa (Zaragoza)",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Biblioteca Lázaro Galdiano, Madrid (manuscrito autógrafo B, Inv. 15513; primera edición impresa de 1626)",
         "enlace_digital": "https://www.facsimilefinder.com/facsimiles/el-buscon-facsimile",
         "primera_edicion": {
           "año": 1626,
@@ -859,7 +859,7 @@
         "titulo": "Primera parte de Guzmán de Alfarache",
         "anio": "1599",
         "edicion": "editio princeps",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Universiteit Utrecht (Países Bajos)",
         "enlace_digital": "https://quod.lib.umich.edu/e/eebo/A16053.0001.001",
         "primera_edicion": {
           "año": 1599,
@@ -1203,7 +1203,7 @@
         "titulo": "Comedia de Calisto y Melibea",
         "anio": "1499 (edición de Burgos, fecha discutida)",
         "edicion": "editio princeps en 16 actos",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Hispanic Society of America, Nueva York (único ejemplar conocido de la edición de Burgos, 1499; faltan las primeras hojas)",
         "enlace_digital": "https://textred.spanport.lss.wisc.edu/celestina/1499%20text%20with%20images/1499.htm",
         "primera_edicion": {
           "año": 1499,
@@ -1507,7 +1507,7 @@
         "titulo": "De potestate civili",
         "anio": "curso 1527-28 (relección Navidad 1528)",
         "edicion": "edición póstuma (recogida por alumnos)",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Bayerische Staatsbibliothek, Múnich (ejemplar de la edición póstuma de 1557, Relectiones Theologicae)",
         "enlace_digital": "https://archive.org/details/reverendipatrisf00vito",
         "primera_edicion": {
           "año": 1557,
@@ -2056,7 +2056,7 @@
         "titulo": "Historia general de España (traducción castellana)",
         "anio": "1601",
         "edicion": "primera edición castellana (Toledo); edición revisada en dos tomos (1623)",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Biblioteca Nacional de España (vía Google Books)",
         "enlace_digital": "https://archive.org/details/historiagenera02mari",
         "primera_edicion": {
           "año": 1601,
@@ -2638,7 +2638,7 @@
         "titulo": "Brevísima relación de la destrucción de las Indias",
         "anio": "1552",
         "edicion": "primera edición",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "John Carter Brown Library, Providence (vía Internet Archive)",
         "enlace_digital": "https://archive.org/details/aquisecontienenv00casa",
         "primera_edicion": {
           "año": 1552,
@@ -3080,7 +3080,7 @@
         "titulo": "Gramática castellana",
         "anio": "1492",
         "edicion": "primera edición",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Library of Congress (incunable digitalizado); la BNE posee otro ejemplar (sign. I/1778)",
         "enlace_digital": "https://www.loc.gov/item/2021667003",
         "primera_edicion": {
           "año": 1492,
@@ -3480,7 +3480,7 @@
         "titulo": "Novelas amorosas y ejemplares",
         "anio": "1637",
         "edicion": "primera edición (reeditada corregida en 1638)",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Biblioteca Nacional de España (vía Cervantes Virtual)",
         "enlace_digital": "https://archive.org/details/novelasexemplare00zaya",
         "primera_edicion": {
           "año": 1637,
@@ -3581,7 +3581,7 @@
         "titulo": "Inundación castálida (primer volumen de poesía)",
         "anio": "1689",
         "edicion": "primera edición impresa (Madrid, Juan García Infanzón)",
-        "ubicacion": "paradero no documentado",
+        "ubicacion": "Biblioteca Nacional de España (vía Cervantes Virtual)",
         "enlace_digital": "https://www.europeana.eu/en/item/2022711/311478",
         "primera_edicion": {
           "año": 1689,
